@@ -24,6 +24,28 @@
     return chapter.dateLabel || "Datum noch offen";
   }
 
+
+  function renderDmTribute() {
+    const mount = $("#dm-tribute-banner");
+    const tribute = data.website && data.website.dmTribute;
+    if (!mount || !tribute || !tribute.image) return;
+    mount.innerHTML = `
+      <details class="sidebar-dm-tribute">
+        <summary class="sidebar-dm-teaser">
+          <img src="${esc(tribute.image)}" alt="${esc(tribute.imageAlt || "Dungeon Master")}" loading="lazy" decoding="async">
+          <span class="sidebar-dm-headings">
+            <span class="sidebar-dm-eyebrow">Unser Dungeon Master</span>
+            <strong>${esc(tribute.title || "Der Hüter der Geschichten")}</strong>
+            <small>Die Geschichte hinter den Geschichten</small>
+          </span>
+          <span class="sidebar-dm-toggle" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="sidebar-dm-story">
+          ${(Array.isArray(tribute.paragraphs) ? tribute.paragraphs : []).map(p => "<p>" + esc(p) + "</p>").join("")}
+        </div>
+      </details>`;
+  }
+
   function renderChapters() {
     chapterList.innerHTML = data.chapters.map((chapter, index) => `
       <button type="button" class="chapter-nav-item ${index === active ? "is-active" : ""}" data-chapter="${index}" aria-current="${index === active ? "true" : "false"}">
@@ -68,14 +90,6 @@
     $("#reader-title").textContent = chapter.title;
     $("#reader-subtitle").textContent = chapter.subtitle || "";
 
-    const tribute = chapter.dmTribute;
-    const tributeMarkup = tribute && tribute.image
-      ? '<aside class="dm-tribute" aria-label="Würdigung des Dungeon Masters">' +
-          '<img class="dm-tribute-image" src="' + esc(tribute.image) + '" alt="' + esc(tribute.imageAlt || "Dungeon Master") + '" loading="lazy">' +
-          '<div class="dm-tribute-copy"><h4>' + esc(tribute.title || "Der Hüter der Geschichten") + '</h4>' +
-          (Array.isArray(tribute.paragraphs) ? tribute.paragraphs.map(p => '<p>' + esc(p) + '</p>').join("") : "") +
-          '</div></aside>'
-      : "";
     const paragraphMarkup = (chapter.paragraphs || []).map((paragraph, paragraphIndex) => {
       let markup = '<p>' + esc(paragraph).replace(/\\*\\*(.+?)\\*\\*/g, "<strong>$1</strong>") + '</p>';
       if (inlineImages) {
@@ -92,7 +106,7 @@
       return markup;
     }).join("");
     $("#reader-prose").innerHTML = (chapter.state === "draft" ? '<div class="draft-indicator">✧ Szenenentwurf · noch keine bestätigte Spielhandlung</div>' : "")
-      + tributeMarkup + paragraphMarkup;
+      + paragraphMarkup;
     $("#reader-location").textContent = chapter.location || "Ort unbekannt";
     $("#prev-chapter").disabled = active === 0;
     $("#next-chapter").disabled = active === data.chapters.length - 1;
@@ -231,6 +245,7 @@
     }
   });
 
+  renderDmTribute();
   renderChapters();
   renderCharacters();
   renderTimeline();

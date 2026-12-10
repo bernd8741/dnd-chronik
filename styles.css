@@ -335,3 +335,33 @@ html, body { overflow-x: clip; }
 .reader-inline-figure figcaption {color:#b1a17f;font:italic 14px/1.4 var(--serif);margin-top:8px;}
 .reader-inline-button:focus-visible {outline:3px solid #d6b570;outline-offset:3px;}
 @media(max-width:700px){.dm-tribute{grid-template-columns:1fr;padding:16px;gap:14px}.dm-tribute-image{width:min(230px,100%);margin:0 auto}.dm-tribute-copy h4{text-align:center}.reader-inline-figure{margin:22px 0 28px}}
+
+
+/* Eulen-Würdigung als durchgehender Balken im Inhaltsverzeichnis. */
+.sidebar-dm-banner {border-bottom:1px solid #344136;padding:13px 15px 14px;}
+.sidebar-dm-tribute {margin:0;border:1px solid #8e7750;border-radius:6px;overflow:hidden;background:linear-gradient(115deg,#27332a,#1d2821);color:#e8e0cb;}
+.sidebar-dm-teaser {display:grid;grid-template-columns:58px minmax(0,1fr) 18px;align-items:center;gap:12px;cursor:pointer;padding:9px 10px;list-style:none;}
+.sidebar-dm-teaser::-webkit-details-marker {display:none;}
+.sidebar-dm-teaser img {display:block;width:58px;height:63px;object-fit:cover;object-position:center 25%;border-radius:3px;border:1px solid #997a4a;}
+.sidebar-dm-headings {min-width:0;display:grid;gap:4px;}
+.sidebar-dm-eyebrow {color:#bfa26d;font:700 8px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.13em;}
+.sidebar-dm-headings strong {color:#f0d7a3;font:600 clamp(17px,2.1vw,22px)/1.1 var(--serif);}
+.sidebar-dm-headings small {font:italic 11px/1.4 var(--serif);color:#c6c7b9;}
+.sidebar-dm-toggle {color:#e0ba75;text-align:center;font-size:20px;transition:transform .2s;}
+.sidebar-dm-tribute[open] .sidebar-dm-toggle {transform:rotate(180deg);}
+.sidebar-dm-teaser:hover {background:rgba(222,181,108,.07);}
+.sidebar-dm-teaser:focus-visible {outline:3px solid #e8c484;outline-offset:-3px;}
+.sidebar-dm-story {border-top:1px solid #66583d;padding:12px 15px 15px;color:#d9d5c8;}
+.sidebar-dm-story p {font:14px/1.6 var(--serif);margin:0 0 11px;}
+.sidebar-dm-story p:last-child {margin-bottom:0;}
+@media (max-width:770px) {
+  .sidebar-dm-banner {padding:15px 17px;}
+  .sidebar-dm-teaser {grid-template-columns:72px minmax(0,1fr) 20px;gap:13px;padding:12px;}
+  .sidebar-dm-teaser img {width:72px;height:80px;}
+  .sidebar-dm-headings strong {font-size:clamp(20px,4vw,27px);}
+  .sidebar-dm-headings small {font-size:12px;}
+}
+@media (max-width:370px) {
+  .sidebar-dm-teaser {grid-template-columns:56px minmax(0,1fr) 15px;gap:8px;}
+  .sidebar-dm-teaser img {width:56px;height:65px;}
+}

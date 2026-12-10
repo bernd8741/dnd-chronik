@@ -7,7 +7,18 @@
 window.CHRONIK = {
   website: {
     title: "Die Chronik der vier Gefährten",
-    tagline: "Vier Wege. Eine Geschichte."
+    tagline: "Vier Wege. Eine Geschichte.",
+    dmTribute: {
+      "title": "Der Hüter der Geschichten",
+      "image": "assets/references/dungeon-master-eule.webp",
+      "imageAlt": "Die Eule als Symbol des Dungeon Masters",
+      "paragraphs": [
+        "Jede Legende braucht jemanden, der ihre Fäden in den Händen hält.",
+        "Hinter den Begegnungen, den Geheimnissen und den unerwarteten Wendungen dieser Welt steht unser Dungeon Master.",
+        "Er kennt die Wege, die noch vor uns liegen, die Gefahren, die im Verborgenen lauern, und manches Geheimnis, das selbst die vier Gefährten noch nicht erahnen.",
+        "Doch wie unsere Geschichte tatsächlich verläuft, entscheiden am Ende die Würfel – und unsere Entscheidungen."
+      ]
+    }
   },
 
   characters: [
@@ -132,42 +143,13 @@ window.CHRONIK = {
       ]
     },
     {
-      id: "auftakt",
-      label: "Auftakt",
-      title: "Vier Wege, eine Begegnung",
-      subtitle: "Vier Wege. Eine Begegnung. Ein ungeschriebenes Schicksal.",
-      date: null,
-      time: null,
-      dateLabel: "Vor der ersten Spielsitzung",
-      session: "Vorgeschichte",
-      inWorldDate: "Nicht überliefert",
-      location: "Eine Taverne · Name und Ort noch unbekannt",
-      image: "assets/chapters/kapitel-01/cover.webp",
-      imageAlt: "Die vier Gefährten am Tisch einer warm beleuchteten Taverne: Asphodel, Gamakichi mit Raben, Murtagh mit P-Nut und Heela",
-      audio: null,
-      images: [],
-      state: "story",
-      summary: "Vier Fremde finden unabhängig voneinander ihren Weg in dieselbe Taverne – hier beginnt die Geschichte der vier Gefährten.",
-      paragraphs: [
-        "Manchmal beginnen die größten Geschichten nicht mit einer Schlacht, einer Prophezeiung oder einem heldenhaften Entschluss.",
-        "Manchmal beginnen sie einfach in einer Taverne.",
-        "Vier Fremde, jeder mit seiner eigenen Vergangenheit, seinen eigenen Zielen und Gründen, unterwegs zu sein. Ihre Wege führten sie unabhängig voneinander an denselben Ort.",
-        "Ein Zufall? Vielleicht.",
-        "Noch ahnte keiner von ihnen, dass aus vier einzelnen Wegen bald ein gemeinsamer werden sollte.",
-        "**Ich bin Murtagh, ein einfacher Waldgnom, und dies ist die Geschichte von vier ungewöhnlichen Gefährten.**",
-        "Was uns erwartet, weiß ich nicht.",
-        "Aber eines weiß ich gewiss: **Jede Geschichte muss irgendwo beginnen. Und unsere beginnt hier.**"
-      ]
-
-    },
-    {
       "id": "kapitel-01",
       "label": "Kapitel I",
       "title": "Das versiegte Wunder",
       "subtitle": "Aus Murtaghs Reisetagebuch",
-      "date": null,
+      "date": "2026-12-09",
       "time": null,
-      "dateLabel": "Erste Spielsitzung · Datum nicht überliefert",
+      "dateLabel": "9. Dezember 2026",
       "session": "Session 1",
       "inWorldDate": "Nicht überliefert",
       "location": "Wunderquell und Umgebung · Faerûn",
@@ -179,58 +161,59 @@ window.CHRONIK = {
           "src": "assets/chapters/kapitel-01/szene-01-kutschenueberfall.webp",
           "alt": "Der erste Kampf: Esthon Kutscher und die Kobolde",
           "caption": "Der Kutschenüberfall",
-          "afterParagraph": 13
+          "afterParagraph": 14
         },
         {
           "src": "assets/chapters/kapitel-01/szene-02-wunderquell.webp",
           "alt": "Die vier Gefährten betreten Wunderquell von hinten durch das Stadttor",
           "caption": "Ankunft in Wunderquell",
-          "afterParagraph": 23
+          "afterParagraph": 24
         },
         {
           "src": "assets/chapters/kapitel-01/szene-03-versiegende-quelle.webp",
           "alt": "Murtagh untersucht die nahezu trockene Wunderquelle",
           "caption": "Die versiegende Quelle",
-          "afterParagraph": 36
+          "afterParagraph": 37
         },
         {
           "src": "assets/chapters/kapitel-01/szene-04-heela-im-becken.webp",
           "alt": "Heela prüft das beinahe leere Quellbecken",
           "caption": "Heela im Quellbecken",
-          "afterParagraph": 41
+          "afterParagraph": 42
         },
         {
           "src": "assets/chapters/kapitel-01/szene-05-hoehle.webp",
           "alt": "Die Gefährten entdecken den Höhleneingang mit gerissenem Seil",
           "caption": "Der Höhleneingang",
-          "afterParagraph": 44
+          "afterParagraph": 45
         },
         {
           "src": "assets/chapters/kapitel-01/szene-06-koboldkampf.webp",
           "alt": "Heela und Asphodel kämpfen mit Kobolden vor den Gefängnisgittern",
           "caption": "Kampf im Koboldgefängnis",
-          "afterParagraph": 47
+          "afterParagraph": 48
         },
         {
           "src": "assets/chapters/kapitel-01/szene-07-ashauch-krank.webp",
           "alt": "Die kranke Drachin Ashauch in ihrer Höhle",
           "caption": "Ashauch, die Herrin der Höhle",
-          "afterParagraph": 56
+          "afterParagraph": 57
         },
         {
           "src": "assets/chapters/kapitel-01/szene-08-ashauch-geheilt.webp",
           "alt": "Die vier Gefährten und Deltrana vor der geheilten Drachin in der Quelle",
           "caption": "Das Wunder kehrt zurück",
-          "afterParagraph": 78
+          "afterParagraph": 79
         }
       ],
       "state": "story",
       "summary": "Eine versiegende Heilquelle, rätselhafte Kobolde und das Geheimnis der Drachin Ashauch.",
       "paragraphs": [
-        "Man sagt, die größten Abenteuer beginnen mit einer Prophezeiung oder einem heldenhaften Entschluss. Meines begann mit schlechtem Wetter und drei ausgesprochen ungewöhnlichen Reisegefährten.",
+        "Man sagt, die größten Abenteuer beginnen mit einer Prophezeiung oder einem heldenhaften Entschluss. Meines begann in einer Taverne – und setzte sich bald bei schlechtem Wetter fort.",
+        "Dort begegnete ich erstmals drei ausgesprochen ungewöhnlichen Reisenden. Wir kamen aus unterschiedlichen Richtungen, doch noch ehe wir es richtig bemerkten, führte uns der Weg gemeinsam weiter.",
         "Da waren Heela, eine rothaarige Zwergin mit beeindruckender Axt, Gamakichi, ein rosafarbener Froschmagier mit Sternenhut, und Asphodel, ein hochgewachsener Tiefling, dessen Gesicht hinter einer goldenen Maske verborgen lag.",
         "Und dann war da natürlich ich: Murtagh, Waldgnom, Druide und stolzer Begleiter eines äußerst eigensinnigen Eichhörnchens namens P-Nut.",
-        "Unsere Wege hatten sich zufällig gekreuzt. Nun reisten wir gemeinsam nach Wunderquell, einem abgelegenen Dorf, das für seine wundersame Heilquelle bekannt war.",
+        "Gemeinsam reisten wir nach Wunderquell, einem abgelegenen Dorf, das für seine wundersame Heilquelle bekannt war.",
         "Der Legende nach hatte einst ein krankes Mädchen nach einer Vision die Quelle entdeckt und darin Heilung gefunden. Seither pilgerten Menschen aus aller Welt dorthin. Angeblich konnte das Wasser sogar Flüche brechen und verlorene Gliedmaßen nachwachsen lassen.",
         "Anlässlich des bevorstehenden Festes der ersten Quelle herrschte besonders reger Reiseverkehr.",
         "Doch zunächst führte unser Weg durch einen dichten, vom Regen durchweichten Wald.",
@@ -318,17 +301,6 @@ window.CHRONIK = {
         "— Murtagh",
         "Waldgnom, Druide und neuerdings Drachenbekannter."
       ],
-      "dmTribute": {
-        "title": "Der Hüter der Geschichten",
-        "image": "assets/references/dungeon-master-eule.webp",
-        "imageAlt": "Die Eule als Symbol des Dungeon Masters",
-        "paragraphs": [
-          "Jede Legende braucht jemanden, der ihre Fäden in den Händen hält.",
-          "Hinter den Begegnungen, den Geheimnissen und den unerwarteten Wendungen dieser Welt steht unser Dungeon Master.",
-          "Er kennt die Wege, die noch vor uns liegen, die Gefahren, die im Verborgenen lauern, und manches Geheimnis, das selbst die vier Gefährten noch nicht erahnen.",
-          "Doch wie unsere Geschichte tatsächlich verläuft, entscheiden am Ende die Würfel – und unsere Entscheidungen."
-        ]
-      },
       "inlineImages": true
     }
   ]

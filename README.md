@@ -24,6 +24,8 @@ Die veraltete Offline-Vorschau und das ursprüngliche ZIP-Archiv wurden aus dem 
 ## Neue Kapitel hinzufügen
 Schreibe nach jeder Session deinem ChatGPT-D&D-Chat, was passiert ist. ChatGPT kann daraus ein Kapitel und passende Szenenbilder machen und nach deiner Freigabe die passenden Dateien im verbundenen GitHub-Repository aktualisieren.
 
+Bitte zu jeder neuen Spielsitzung das **tatsächlich bestätigte Datum** als `date: "YYYY-MM-DD"` eintragen. Das Datum erscheint automatisch in der Kapitelübersicht und im Kapitelkopf (Zeitstrahl ebenfalls). Für unbekannte Daten `date: null` beibehalten, niemals ein Datum erfinden.
+
 Ein Kapitel in `content.js` hat Felder wie `id`, `label`, `title`, `subtitle`, `date` (YYYY-MM-DD), `time` (HH:MM), `session`, `inWorldDate`, `location`, `image`, `imageAlt`, `audio`, `images`, `summary` und `paragraphs`.
 
 ### Kapitelmedien (eine Quelle, keine Duplikate)
@@ -34,15 +36,15 @@ Ein Kapitel in `content.js` hat Felder wie `id`, `label`, `title`, `subtitle`, `
 - Texte bleiben ausschließlich in `content.js`, bestätigte Spielereignisse im Branch `kampagnenstatus` in `Kampagnenstatus.md`. Nicht als weitere Kapiteltextkopien in Medienordnern ablegen.
 - MP3 möglichst klein halten; die Dateigrößen und GitHub-Pages-Grenzen im Blick behalten. Keine Musik oder Klangeffekte ohne die erforderlichen Nutzungsrechte veröffentlichen.
 
-**Aktueller Stand:** Prolog, Auftakt und Kapitel I besitzen Titelbilder. Kapitel I enthält acht freigegebene Szenenbilder und die Würdigung des Dungeon Masters. Die Hörfassung des Prologs liegt unter `assets/chapters/prolog/erzaehlung.mp3`; Kapitel I besitzt noch keine Hörfassung.
+**Aktueller Stand:** Prolog und Kapitel I besitzen Titelbilder. Kapitel I enthält acht freigegebene Szenenbilder. Die Würdigung des Dungeon Masters ist im Inhaltsverzeichnis als eigener Balken verfügbar. Die Hörfassung des Prologs liegt unter `assets/chapters/prolog/erzaehlung.mp3`; Kapitel I besitzt noch keine Hörfassung.
 
 ## Klassischer Lesemodus
 
 Der Website-Leser verwendet ausschließlich die klassische Scroll-Ansicht. Der frühere Buchmodus mit Umblättern wurde auf Wunsch entfernt.
 
 - Szenenbilder erscheinen bei Kapitel I chronologisch **zwischen den passenden Textabsätzen**; die Platzierung wird in `content.js` über `images[].afterParagraph` (0-basiert) und `inlineImages: true` festgelegt.
-- Das bestehende Tavernenbild bleibt das Titelbild von Kapitel I. Das kurze ursprüngliche Auftakt-Kapitel wird als eigener `Auftakt` vor der ersten Spielsitzung erhalten.
-- Der Text `Der Hüter der Geschichten` samt Eulenbild erscheint über `dmTribute` zu Beginn von Kapitel I.
+- Das bestehende Tavernenbild bleibt das Titelbild von Kapitel I. Die frühere Tavernen-Auftaktgeschichte ist als kurzer Einstieg in Kapitel I integriert; es gibt keinen separaten Platzhalter-Auftakt mehr.
+- Der Text `Der Hüter der Geschichten` samt Eulenbild erscheint über `website.dmTribute` als aufklappbarer, kapitelunabhängiger Balken direkt unter der Überschrift des Inhaltsverzeichnisses.
 - Das Bildarchiv unter `assets/references/` ist in `assets/references/README.md` dokumentiert.
 - Die Hörfassung bleibt bei fehlendem Audio deaktiviert (`audio: null`).
 
