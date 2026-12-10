@@ -14,6 +14,7 @@ Illustriertes D&D-Tagebuch von **Murtagh, Gamakichi, Heela und Asphodel**.
 | `content.js` | Einzige Quelle für veröffentlichte Texte, Kapitelmetadaten, Audio- und Bildpfade |
 | `assets/characters/` | Aktuelle Porträts von Murtagh, Gamakichi, Heela und Asphodel |
 | `assets/chapters/<id>/` | Titelbilder, weitere Szenenbilder und optionale Hörfassungen |
+| `assets/references/` | Verbindliche Referenzen zu Ashauch, Deltrana und Dungeon-Master-Eule |
 | `assets/icons/favicon-32.png` | Website-Symbol |
 
 Die öffentlichen Charakterprofile in `content.js` enthalten das Feld `backstory`: eine Liste bestätigter Vorgeschichts-Absätze. Sie werden im Charakterfenster angezeigt. Keine Geheimnisse oder unbestätigten Ereignisse hinzufügen.
@@ -27,22 +28,23 @@ Ein Kapitel in `content.js` hat Felder wie `id`, `label`, `title`, `subtitle`, `
 
 ### Kapitelmedien (eine Quelle, keine Duplikate)
 - Titelbild: `assets/chapters/<id>/cover.webp` und in `content.js` unter `image` referenzieren.
-- Weitere Illustrationen: `assets/chapters/<id>/szene-01.webp` usw. und als `images: [{src: "assets/chapters/<id>/szene-01.webp", alt: "Motiv", caption: "Bildunterschrift"}]` eintragen. Der Leser zeigt sie unterhalb des Textes, auch in der Bildansicht.
+- Weitere Illustrationen: `assets/chapters/<id>/szene-01.webp` usw. und als `images: [{src: "assets/chapters/<id>/szene-01.webp", alt: "Motiv", caption: "Bildunterschrift"}]` eintragen. Für Kapitel I erscheinen sie chronologisch im Text; andere Kapitel können weiterhin die Galerie verwenden.
 - Hörfassung: `assets/chapters/<id>/erzaehlung.mp3` (möglichst kompakt für Sprache). Erst nach dem **tatsächlichen Upload** der MP3 `audio: "assets/chapters/<id>/erzaehlung.mp3"` setzen. Solange keine Audiodatei vorliegt, `audio: null` belassen; dann erscheint kein leerer Player.
 - Der Audioplayer unterstützt Pausieren, Spulen und Download. Beim Kapitelwechsel stoppt die alte Hörfassung. Keine automatischen Audiodateien oder Platzhalterlinks erzeugen.
 - Texte bleiben ausschließlich in `content.js`, bestätigte Spielereignisse im Branch `kampagnenstatus` in `Kampagnenstatus.md`. Nicht als weitere Kapiteltextkopien in Medienordnern ablegen.
 - MP3 möglichst klein halten; die Dateigrößen und GitHub-Pages-Grenzen im Blick behalten. Keine Musik oder Klangeffekte ohne die erforderlichen Nutzungsrechte veröffentlichen.
 
-**Aktueller Stand:** Prolog und Kapitel I besitzen Titelbilder. Die Hörfassung des Prologs liegt unter `assets/chapters/prolog/erzaehlung.mp3`. Für Kapitel I liegt derzeit noch keine Hörfassung vor; zusätzliche Szenenbilder sind noch nicht hinterlegt.
+**Aktueller Stand:** Prolog, Auftakt und Kapitel I besitzen Titelbilder. Kapitel I enthält acht freigegebene Szenenbilder und die Würdigung des Dungeon Masters. Die Hörfassung des Prologs liegt unter `assets/chapters/prolog/erzaehlung.mp3`; Kapitel I besitzt noch keine Hörfassung.
 
-## Magisches Tagebuch (Buchmodus)
+## Klassischer Lesemodus
 
-- Im Kapitel-Leser kann zwischen **Magisches Buch** (Standard) und **Klassisch** umgeschaltet werden. Die Auswahl wird ausschließlich auf dem Gerät im Browser gespeichert (`localStorage`). Die Inhalte stammen in beiden Ansichten aus derselben `content.js`.
-- **Magisches Buch:** Dunkler Ledereinband mit goldenen Verzierungen und Kapitelmotiv; auf **Kapitel aufschlagen** folgen Pergamentseiten. Breite Bildschirme zeigen Doppelseiten, kleinere Geräte einzelne Seiten.
-- Die Absätze werden anhand der tatsächlichen Seitengröße auf Buchseiten verteilt; Hervorhebungen (`**fett**`) werden übernommen. Umblättern funktioniert per Tasten und auf Touchgeräten durch horizontales Wischen. Nach einem Kapitelwechsel erscheint wieder der neue Bucheinband.
-- Die Hörfassung und Szenengalerie bleiben dieselben DOM-Elemente. Beim Wechsel **zwischen Lesemodi** spielt Audio weiter; **beim Kapitelwechsel** wird es gestoppt. Direkte Kapitel-Links (`#prolog`, `#kapitel-01`) bleiben nutzbar.
-- Die klassische Kapitelansicht bleibt unverändert zugänglich. Animationen werden bei `prefers-reduced-motion` ausgeschaltet, es werden keine externen Animationsbibliotheken eingebunden.
-- Neue Kapitel brauchen keine Sonderdaten für den Buchmodus; die bestehenden Kapitelangaben, Bilder und Texte werden direkt verwendet.
+Der Website-Leser verwendet ausschließlich die klassische Scroll-Ansicht. Der frühere Buchmodus mit Umblättern wurde auf Wunsch entfernt.
+
+- Szenenbilder erscheinen bei Kapitel I chronologisch **zwischen den passenden Textabsätzen**; die Platzierung wird in `content.js` über `images[].afterParagraph` (0-basiert) und `inlineImages: true` festgelegt.
+- Das bestehende Tavernenbild bleibt das Titelbild von Kapitel I. Das kurze ursprüngliche Auftakt-Kapitel wird als eigener `Auftakt` vor der ersten Spielsitzung erhalten.
+- Der Text `Der Hüter der Geschichten` samt Eulenbild erscheint über `dmTribute` zu Beginn von Kapitel I.
+- Das Bildarchiv unter `assets/references/` ist in `assets/references/README.md` dokumentiert.
+- Die Hörfassung bleibt bei fehlendem Audio deaktiviert (`audio: null`).
 
 ## Design-Änderungen
 Schicke einen Screenshot mit gewünschter Änderung direkt im Chat. Für größere Umbauten erst einen **Entwurf** (Vorschau oder separater Branch) erstellen; Veröffentlichung erst nach Bestätigung. GitHub bewahrt frühere Versionen auf.
