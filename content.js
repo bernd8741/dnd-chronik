@@ -155,7 +155,7 @@ window.CHRONIK = {
       "location": "Wunderquell und Umgebung · Faerûn",
       "image": "assets/chapters/kapitel-01/cover.webp",
       "imageAlt": "Die vier Gefährten begegnen sich in der Taverne",
-      "audio": null,
+      "audio": "assets/chapters/kapitel-01/erzaehlung.mp3",
       "images": [
         {
           "src": "assets/chapters/kapitel-01/szene-01-kutschenueberfall.webp",

@@ -36,7 +36,7 @@ Ein Kapitel in `content.js` hat Felder wie `id`, `label`, `title`, `subtitle`, `
 - Texte bleiben ausschließlich in `content.js`, bestätigte Spielereignisse im Branch `kampagnenstatus` in `Kampagnenstatus.md`. Nicht als weitere Kapiteltextkopien in Medienordnern ablegen.
 - MP3 möglichst klein halten; die Dateigrößen und GitHub-Pages-Grenzen im Blick behalten. Keine Musik oder Klangeffekte ohne die erforderlichen Nutzungsrechte veröffentlichen.
 
-**Aktueller Stand:** Prolog und Kapitel I besitzen Titelbilder. Kapitel I enthält acht freigegebene Szenenbilder. Die Würdigung des Dungeon Masters ist im Inhaltsverzeichnis als eigener Balken verfügbar. Die Hörfassung des Prologs liegt unter `assets/chapters/prolog/erzaehlung.mp3`; Kapitel I besitzt noch keine Hörfassung.
+**Aktueller Stand:** Prolog und Kapitel I besitzen Titelbilder. Kapitel I enthält acht freigegebene Szenenbilder. Die Würdigung des Dungeon Masters ist im Inhaltsverzeichnis als eigener Balken verfügbar. Die Hörfassung des Prologs liegt unter `assets/chapters/prolog/erzaehlung.mp3`; Kapitel I besitzt die freigegebene Original-Hörfassung vom 11. Dezember 2026 (`assets/chapters/kapitel-01/erzaehlung.mp3`, 11:26 Min., MP3 mit 192 kbit/s).
 
 ## Klassischer Lesemodus
 
