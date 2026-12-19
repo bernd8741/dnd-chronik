@@ -1,6 +1,6 @@
 # Kampagnenstatus – Die Chronik der vier Gefährten
 
-**Stand:** 06.11.2026  
+**Stand:** 19.12.2026  
 **Regelwerk:** D&D 2024  
 **Zentrale Datei:** `Kampagnenstatus.md` im Branch `kampagnenstatus` des Repositories `bernd8741/dnd-chronik`  
 **Sichtbarkeit:** Das Repository und dieser Branch sind **öffentlich auf GitHub**. Diese Datei enthält auch Informationen, die nicht auf der öffentlichen Website oder in öffentlichen Chronikkapiteln erscheinen sollen. Der Spieler hat die Ablage in diesem öffentlichen Repository ausdrücklich erlaubt.  
@@ -33,6 +33,10 @@ Die Werte oben stammen aus den zuletzt vorliegenden Charakterbögen; situative T
 - Gamakichi: `DnD_Grung Wizard_Gamakichi.pdf`
 - Heela: `Heela_L2_Character-Sheet.pdf`
 - Asphodel: **`Aspodel_261030_164535_rev02.pdf`** (aktualisierte Fassung; ältere Versionen nicht verwenden)
+
+### Verbindliche Persönlichkeitsreferenzen
+
+- Murtagh: [Waldnotizbuch](https://github.com/bernd8741/dnd-chronik/blob/kampagnenstatus/Referenzen/Murtagh-Waldnotizbuch.md) – Persönlichkeit, Motivation, Herkunft und vertrauliche Hintergrundgeschichte. Bei Geschichten und charakterbezogenen Fragen direkt abrufen. Ergänzt den mechanischen Charakterbogen. Offene Fragen nicht erfinden; Geheimnisse nicht vorzeitig in Website-Kapiteln enthüllen.
 
 ### Verbindliche Referenzbilder
 
