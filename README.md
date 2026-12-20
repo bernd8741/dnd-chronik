@@ -79,3 +79,69 @@ Dieses Repository und die Website sind **öffentlich**. Geheime Charakterinforma
 
 ## Stand des Tagebuchs
 Der Prolog und das freigegebene **Kapitel I** (Auftakt der vier Gefährten in einer Taverne) sind veröffentlicht. Die Porträts aller vier Gefährten sind eingebunden. Asphodels öffentliches Profil bleibt spoilerfrei. Gamakichis aktuelle verbindliche Bildreferenz ist `assets/characters/gamakichi.webp`; das vorherige Bild wurde ersetzt. Das aktuelle Tavernen-Gruppenbild liegt unter `assets/chapters/kapitel-01/cover.webp` (alter Beispielentwurf in der Git-Historie).
+
+
+## Gruppeninventar und Münzen (Version 1)
+
+Die Website enthält eine fest angezeigte Navigation (**Chronik**, **Charaktere**, **Inventar**).
+Unter **Inventar** lassen sich persönliche Rucksäcke von Murtagh, Gamakichi,
+Heela und Asphodel sowie ein gemeinsamer **Gruppenrucksack mit Gruppenkasse** auswählen.
+
+- In jedem Rucksack: Gegenstände mit Anzahl und **Plus/Minus**; neue Gegenstände
+  inklusive Kategorie/Notiz anlegen und bestehende löschen.
+- **Fünf D&D-2024-Münzsorten:** Kupfer (KM), Silber (SM), Elektrum (EM), Gold (GM),
+  Platin (PM). Der Gesamtwert in Gold wird automatisch berechnet:
+  1 PM = 10 GM; 1 GM = 2 EM = 10 SM = 100 KM.
+- **Keine Speichern-Taste**: Jeder Klick ist eine einzelne, atomare Datenbankaktion.
+  Die App lädt den gemeinsamen Stand regelmäßig (etwa alle 3,5 Sekunden).
+  Bei Netzwerkproblemen wird nicht heimlich lokal weitergebucht.
+- **Keine Benutzerkonten** für Spieler. Stattdessen erhalten sie EINMAL einen
+  privaten Gruppen-Einladungslink, der auf dem Gerät gespeichert wird.
+  **Jeder, der diesen Link kennt, darf alle Bestände bearbeiten.**
+  Es gibt zunächst keine Rollen- oder Einzelspielerberechtigungen.
+- Die verbindlichen Charakterbilder kommen aus bestehenden
+  `assets/characters/*.webp` – die UI-Vorschau ist kein neues Charakterporträt.
+- Persönliche Anfangsausrüstung und Münzen sind aus den bestätigten
+  Charakterbögen als **Startwerte** übernommen. Das ist nicht automatisch
+  der zuletzt gespielte Stand. Die Gruppenkasse startet leer;
+  Gruppenbeute wurde nicht erfunden.
+- Die veröffentlichte Website bleibt weiterhin auf GitHub Pages.
+  Veränderungen im Inventar müssen **nicht** über neue GitHub-Commits laufen.
+
+### Gemeinsame Speicherung aktivieren (einmalig)
+
+**Stand bei Bereitstellung:** Die Frontend-Oberfläche und die sichere SQL-Basis
+sind vorbereitet. Die LIVE-Synchronisierung kann erst funktionieren, wenn ein
+Supabase-Projekt verbunden und die Datenbank eingerichtet ist.
+Bis dahin zeigt die Website eine ausdrücklich gekennzeichnete **read-only Vorschau**
+und erlaubt keine irreführenden Plus/Minus-Buchungen.
+
+1. In Supabase ein Projekt verbinden; über den verbundenen Supabase-Zugang
+   das SQL aus `supabase/inventory_setup.sql` ausführen.
+2. In `inventory-config.js` **nur** `projectUrl` und den öffentlichen
+   Supabase-Publishable-/Anon-Key hinterlegen. **Niemals den Service-Role-Key!**
+3. Einmalig mit der abschließenden SQL-Anweisung im SQL-Skript einen
+   zufälligen **privaten Gruppencode** erzeugen und nur den Spielern übergeben.
+   Der Link besitzt das Format
+   `https://bernd8741.github.io/dnd-chronik/#gruppe=<privater-code>`.
+   Der Code darf **nicht** in GitHub-Dateien, öffentliche Kapitel oder URLs
+   externer Dienste geschrieben werden.
+4. Die erste gemeinsame Plus/Minus-Buchung und die Synchronisierung
+   über zwei Handys testen. Bei HTTP-Fehlern NICHT automatisch erneut buchen.
+
+**Sicherheit:** Das SQL gewährt dem öffentlichen Anon-Key keinerlei direkte
+Tabellenrechte. Die fünf freigegebenen RPC-Funktionen prüfen den geheimen
+Gruppencode. Ohne diesen bleiben die Live-Inventardaten verborgen. Da es
+keine Anmeldung gibt, sind Bearbeiter nicht einzeln identifizierbar. Der
+Gruppencode ist so geheim zu halten wie ein Einladungslink.
+
+### Verantwortlichkeiten
+
+- `inventory.js`: Inventar-Oberfläche, RPC-Aufrufe, Aktualisierung.
+- `inventory.css`: responsives Design und feste untere Navigation.
+- `inventory-config.js`: öffentliche Supabase-Projektkonfiguration,
+  **kein privater Gruppencode**.
+- `supabase/inventory_setup.sql`: serverseitige Regeln und Startimport.
+- `content.js` und `Kampagnenstatus.md` bleiben unberührt.
+  Eine Inventaränderung schreibt nicht automatisch heimliche Kampagnendetails
+  oder veröffentlichte Chroniktexte um.

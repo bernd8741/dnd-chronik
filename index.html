@@ -17,6 +17,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Vier Gefährten">
   <link rel="stylesheet" href="styles.css?v=dm-banner-20261210">
+  <link rel="stylesheet" href="inventory.css?v=1">
   
   
 </head>
@@ -36,6 +37,7 @@
       <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
         <a href="#chronik">Die Chronik</a>
         <a href="#gefaehrten">Die Gefährten</a>
+        <a href="#inventar">Rucksäcke & Geld</a>
         <a href="#zeitstrahl">Zeitstrahl</a>
         <a class="nav-cta" href="#kapitel-leser">Kapitel lesen <span aria-hidden="true">↗</span></a>
       </nav>
@@ -137,6 +139,10 @@
       <div class="characters-note"><span aria-hidden="true">✧</span> Die vier Gefährten sind jetzt mit ihren Charakterporträts in der Galerie vertreten.</div>
     </section>
 
+    <section class="section inventory-section shell" id="inventar" aria-label="Rucksäcke und Münzen">
+      <div id="inventory-app"></div>
+    </section>
+
     <section class="timeline-band" id="zeitstrahl" aria-labelledby="timeline-title">
       <div class="shell timeline-content">
         <div class="section-heading timeline-heading">
@@ -166,6 +172,12 @@
     </div>
   </footer>
 
+  <nav class="chronik-bottom-nav" aria-label="Schnellnavigation">
+    <a href="#chronik"><span aria-hidden="true">📖</span>Chronik</a>
+    <a href="#gefaehrten"><span aria-hidden="true">♟</span>Charaktere</a>
+    <a href="#inventar"><span aria-hidden="true">🎒</span>Inventar</a>
+  </nav>
+
   <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
     <button class="dialog-close" id="detail-close" aria-label="Fenster schließen">×</button>
     <div id="detail-body"></div>
@@ -177,6 +189,8 @@
   </dialog>
   <script defer src="content.js?v=hoerfassung-20261211"></script>
   <script defer src="app.js?v=dm-banner-20261210"></script>
+  <script defer src="inventory-config.js?v=1"></script>
+  <script defer src="inventory.js?v=1"></script>
 </body>
 <!-- Pages refresh 2026-11-03: site contents unchanged -->
 </html>
