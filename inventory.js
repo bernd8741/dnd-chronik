@@ -226,6 +226,7 @@
       const response=await rpc('chronik_get_state',{},credential);
       secret=credential;saveStored('chronik-inventory-group',credential);
       data=response;mode='online';
+      if(invited){invited='';requestAnimationFrame(()=>section.scrollIntoView({behavior:'instant',block:'start'}));}
       if(window.CHRONIK_INVENTORY_API?.onState)window.CHRONIK_INVENTORY_API.onState();
     }catch(error){
       mode='invite';errorText=error.message||String(error);

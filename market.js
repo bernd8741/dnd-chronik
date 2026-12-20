@@ -233,7 +233,7 @@
     }).catch(error=>{dmKey='';render(String(error.message||error));});
   });
   // Open the merchant area immediately for a DM invitation.
-  if(dmMatch){admin=true;toggle(true);}
+  if(dmMatch){admin=true;toggle(true);requestAnimationFrame(()=>document.getElementById('inventar').scrollIntoView({behavior:'instant',block:'start'}));}
   api.onState=()=>{if(showing)void reload(true);};
   window.setInterval(()=>{if(showing&&!busy&&document.visibilityState==='visible')void reload(true);},7000);
 })();
