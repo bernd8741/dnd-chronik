@@ -128,7 +128,7 @@
     const merchOptions=allMerchants.map(m=>'<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>').join('');
     mount.innerHTML='<form id="market-editor-form"><h4>'+(actions?'Händler':'Ware')+' '+(item?'bearbeiten':'anlegen')+'</h4>'+
       '<div class="market-editor-grid">'+(actions
-      ? '<label>Name<input name="name" maxlength="100" required></label><label>Porträt (HTTPS-Bildadresse)<input type="url" name="portrait_url" placeholder="https://..."></label><label class="market-wide">Beschreibung<textarea name="description" rows="2" maxlength="500"></textarea></label><label class="market-check"><input name="enabled" type="checkbox" checked> Für Spieler sichtbar</label>'
+      ? '<label>Name<input name="name" maxlength="100" required></label><label>Porträt-Link (optional)<input type="url" name="portrait_url" placeholder="https://..."></label><label>Oder Bild hochladen (PNG, JPG, WebP bis 4 MB)<input type="file" name="portrait_file" accept="image/png,image/jpeg,image/webp"></label><label class="market-wide">Beschreibung<textarea name="description" rows="2" maxlength="500"></textarea></label><label class="market-check"><input name="enabled" type="checkbox" checked> Für Spieler sichtbar</label>'
       : '<label>Händler<select name="merchant_id">'+merchOptions+'</select></label><label>Name<input name="name" maxlength="120" required></label><label>Kategorie<select name="category">'+categories()+'</select></label><label>Symbol<select name="icon">'+selectIcons.map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>Goldpreis<input type="number" name="gp" min="0" max="999999" value="0" required></label><label>Silberpreis<input type="number" name="sp" min="0" max="9" value="0" required></label><label>Kupferpreis<input type="number" name="cp" min="0" max="9" value="0" required></label><label>Vorrat<input type="number" name="stock" min="0" max="999999" value="1" required></label><label class="market-wide">Beschreibung<textarea name="description" rows="2" maxlength="500"></textarea></label>'
       )+'</div><div class="inventory-form-actions"><button type="button" id="market-editor-cancel">Abbrechen</button><button type="submit">Speichern</button></div></form>';
     const form=mount.querySelector('form');
@@ -161,6 +161,22 @@
       };
       params.p_action=item?'edit':'add';
       params.p_id=item?item.id:null;
+      if(actions){
+        const image=f.get('portrait_file');
+        if(image instanceof File && image.size>0){
+          if(image.size>4194304){alert('Das Händlerbild darf höchstens 4 MB groß sein.');return;}
+          if(!['image/png','image/jpeg','image/webp'].includes(image.type)){alert('Bitte PNG, JPG oder WebP wählen.');return;}
+          const pack=new FormData();pack.append('image',image);
+          const btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Bild wird hochgeladen …';
+          try{
+            const reply=await fetch(api.config.projectUrl.replace(/\/$/,'')+'/functions/v1/chronik-merchant-upload',{
+              method:'POST',headers:{'apikey':api.config.publicKey,'x-chronik-dm':dmKey},body:pack});
+            const payload=await reply.json();
+            if(!reply.ok||!payload.url)throw Error(payload.message||'Bild konnte nicht hochgeladen werden');
+            params.p_portrait_url=payload.url;
+          }catch(error){alert('Bild-Upload fehlgeschlagen: '+String(error.message||error));btn.disabled=false;btn.textContent='Speichern';return;}
+        }
+      }
       await action(actions?'chronik_admin_merchant':'chronik_admin_offer',params,true);
     });
     mount.scrollIntoView({behavior:'smooth',block:'nearest'});

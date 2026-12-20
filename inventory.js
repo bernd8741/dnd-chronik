@@ -171,6 +171,9 @@
         <strong class="inventory-coin-num">${number(val)}</strong><div class="inventory-stepper">
           <button type="button" data-op="coin" data-denom="${c.id}" data-delta="-1" aria-label="Eine ${c.name}münze abziehen" ${!editable||val<=0?'disabled':''}>−</button>
           <button type="button" data-op="coin" data-denom="${c.id}" data-delta="1" aria-label="Eine ${c.name}münze hinzufügen" ${!editable?'disabled':''}>+</button>
+        </div><div class="inventory-coin-convert">
+          ${index<coins.length-1 ? '<button data-op="exchange" data-from="'+c.id+'" data-to="'+coins[index+1].id+'" data-amount="1" title="1 '+c.short+' in '+(c.factor/coins[index+1].factor)+' '+coins[index+1].short+' wechseln" '+(!editable||val<=0?'disabled':'')+'>↘</button>' : '<span aria-hidden="true">·</span>'}
+          ${index>0 ? '<button data-op="exchange" data-from="'+c.id+'" data-to="'+coins[index-1].id+'" data-amount="'+(coins[index-1].factor/c.factor)+'" title="'+(coins[index-1].factor/c.factor)+' '+c.short+' in 1 '+coins[index-1].short+' wechseln" '+(!editable||val<coins[index-1].factor/c.factor?'disabled':'')+'>↗</button>' : '<span aria-hidden="true">·</span>'}
         </div></div>`;
     }).join('');
   }
@@ -267,7 +270,7 @@
     if(btn.dataset.op==='coin')void mutate('chronik_adjust_coin',{p_scope:selected,p_coin:btn.dataset.denom,p_delta:Number(btn.dataset.delta)});
     if(btn.dataset.op==='item')void mutate('chronik_adjust_item',{p_id:btn.dataset.id,p_delta:Number(btn.dataset.delta)});
     if(btn.dataset.op==='edit')openEditor(btn.dataset.id);
-    if(btn.dataset.op==='exchange')void mutate('chronik_exchange_coin',{p_scope:selected,p_from:btn.dataset.from,p_to:btn.dataset.to,p_amount:1});
+    if(btn.dataset.op==='exchange')void mutate('chronik_exchange_coin',{p_scope:selected,p_from:btn.dataset.from,p_to:btn.dataset.to,p_amount:Number(btn.dataset.amount||1)});
     if(btn.dataset.op==='remove'){
       const found=data.items.find(i=>i.id===btn.dataset.id);
       if(found&&confirm('"'+found.name+'" wirklich entfernen?'))void mutate('chronik_remove_item',{p_id:found.id});

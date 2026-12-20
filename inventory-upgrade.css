@@ -63,3 +63,13 @@
 .reader-prose p{margin-bottom:1.1em}
 .reader-type-controls{padding:8px}
 }
+
+.inventory-coin-convert{display:flex;align-items:center;justify-content:center;gap:4px;padding-top:8px;margin-top:8px;border-top:1px solid rgba(215,173,104,.24);min-height:29px}
+.inventory-coin-convert button{display:grid;place-items:center;min-width:25px;min-height:25px;padding:0;border:1px solid #947747;border-radius:4px;background:rgba(195,149,67,.12);color:#e8c986;cursor:pointer;font-size:15px;line-height:1}
+.inventory-coin-convert button:not(:disabled):hover{background:#436741;color:#fff4cb}
+.inventory-coin-convert button:disabled{opacity:.26;cursor:default}
+.inventory-coin-convert span{font-size:10px;color:#8f866a}
+@media(max-width:620px){
+.inventory-coin-convert{gap:2px;padding-top:6px;margin-top:5px}
+.inventory-coin-convert button{min-width:20px;min-height:22px;font-size:13px}
+}

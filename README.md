@@ -119,12 +119,12 @@ Heela und Asphodel sowie ein gemeinsamer **Gruppenrucksack mit Gruppenkasse** au
 - Live-Datenbank: Supabase-Projekt **D&D Chronik – Gruppeninventar**, Region `eu-central-1`; Browser-Konfiguration ausschließlich über den öffentlichen Publishable Key in `inventory-config.js`. Die Gruppen- und DM-Codes sind **niemals** in GitHub abzulegen.
 - Jeder Gegenstand hat Kategorie, editierbares Symbol, optionale Beschreibung, optionalen Träger und Questgegenstand-Kennzeichnung. Kategorien können neu angelegt und als Untergruppen gefiltert werden; Gruppen-/persönliche Inventare sind getrennt und Gegenstände können übertragen werden.
 - **Questgegenstand:** Die bestätigte blaue, leicht faulige Drachenschuppe (Kapitel I) wird im Gruppeninventar geführt, von Gamakichi getragen. Questgegenstände sind vor direktem Löschen und Übertragen geschützt.
-- **Münz-Wechselstube:** Exakter Werterhalt in der Datenbank durch atomare Umrechnung zwischen KM/SM/EM/GM/PM. Bei Käufen werden Münzen und Wechselgeld serverseitig im gleichen Vorgang verrechnet.
+- **Münz-Wechselstube:** Exakter Werterhalt in der Datenbank durch atomare Umrechnung zwischen KM/SM/EM/GM/PM. Unter jeder Münzsorte gibt es ↘/↗ zum Kleiner-/Größerwechseln, darunter einen frei wählbaren Münzwechsler. Bei Käufen werden Münzen und Wechselgeld serverseitig im gleichen Vorgang verrechnet.
 - **Handel:** Neuer Reiter neben `Rucksack`. Händler können im DM-Modus mit Name, Beschreibung, öffentlich erreichbarer **HTTPS-Bildadresse**, Verkaufspreis in GM/SM/KM und begrenztem Warenbestand angelegt werden. Eine Kauffunktion aktualisiert Bestände, Geldbeutel und Handelsvorrat transaktionssicher.
 - **DM-Zugang:** Separater geheimer Einladungslink `#dm=<code>`; kein Benutzerkonto. Der Gruppenlink `#gruppe=<code>` bleibt ebenfalls erforderlich, um als Spieler einzukaufen. Der Code ist ein Besitznachweis und darf nicht öffentlich geteilt werden.
 - **Leseschrift:** `inventory-upgrade.css` und `reader-settings.js` gestalten Murtaghs Erzählung mit normalgewichtiger Buchschrift, längeren Zeilenabständen und lokal gespeicherter A−/A+-Einstellung.
 - Backend:`supabase/inventory_setup.sql` + `supabase/inventory_v2.sql`. Die Daten werden nicht als GitHub-Commits bei jedem Klick gespeichert.
-- Händlerporträts: In der ersten Version eine HTTPS-Bildadresse angeben (zum Beispiel aus dem freigegebenen Websitebildordner). Noch kein direkter Bilddatei-Upload über den Browser.
+- Händlerporträts: Der DM kann eine HTTPS-Bildadresse angeben **oder direkt PNG/JPG/WebP bis 4 MB hochladen**. Für den geschützten Bild-Upload dient die Edge Function `chronik-merchant-upload` und der öffentliche Supabase-Storage-Bucket `chronik-merchant-portraits`; der DM-Code wird serverseitig geprüft. Öffentlich hochgeladene Händlerbilder sind für Websitebesucher sichtbar.
 - Echtgeld- oder Anmeldesysteme sind **nicht** Bestandteil der App.
 
 ### Gemeinsame Speicherung – Einrichtung (bereits vorgenommen)
