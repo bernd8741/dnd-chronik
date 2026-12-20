@@ -101,6 +101,11 @@ Heela und Asphodel sowie ein gemeinsamer **Gruppenrucksack mit Gruppenkasse** au
   Es gibt zunächst keine Rollen- oder Einzelspielerberechtigungen.
 - Die verbindlichen Charakterbilder kommen aus bestehenden
   `assets/characters/*.webp` – die UI-Vorschau ist kein neues Charakterporträt.
+- Die UI verwendet zusätzlich `inventory-theme.css` für den dunkelgrün-goldenen
+  Look des freigegebenen Entwurfs und `assets/icons/group-pack.svg` für das
+  passgenaue Gruppenrucksack-Symbol. Die Auswahl der fünf Rucksäcke ist
+  auf kleinen Displays horizontal scrollbar, ohne die Münz- und Gegenstandskarten
+  aus dem Bildschirm zu schieben.
 - Persönliche Anfangsausrüstung und Münzen sind aus den bestätigten
   Charakterbögen als **Startwerte** übernommen. Das ist nicht automatisch
   der zuletzt gespielte Stand. Die Gruppenkasse startet leer;
