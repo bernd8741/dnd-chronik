@@ -13,7 +13,7 @@
     && typeof config.publicKey === 'string' && config.publicKey.length > 12
     && !config.publicKey.startsWith('sb_secret_');
   const scopes = [
-    {id:'group', name:'Gruppenrucksack', subtitle:'Gemeinsam für alle'},
+    {id:'group', name:'Gruppenrucksack', subtitle:'Gemeinsam für alle', image:'assets/icons/group-pack.svg', alt:'Lederner Rucksack der Gruppe'},
     ...content.characters.map(c => ({id:c.id,name:c.name,subtitle:c.characterClass,image:c.image,alt:c.imageAlt}))
   ];
   const coins = [
@@ -120,12 +120,26 @@
       mode==='loading'?'Verbinde ...':mode==='error'?'Nicht synchronisiert':mode==='invite'?'Gruppenlink benötigt':'Vorschau · nicht live';
     el.title=errorText||'';
   }
+  function itemIcon(name) {
+    const n=String(name||'').toLocaleLowerCase('de');
+    if(/fackel/.test(n)) return '🔥';
+    if(/trank|elixier|heil/.test(n)) return '🧪';
+    if(/seil|schnur|strick/.test(n)) return '🪢';
+    if(/dolch|klinge|schwert|axt|pike|sichel|bogen/.test(n)) return '⚔️';
+    if(/brief|pergament|rolle|buch/.test(n)) return '📜';
+    if(/rationen|brot|honig/.test(n)) return '🍞';
+    if(/wasser|flasche|öl/.test(n)) return '🫗';
+    if(/stab|fokus|zauber/.test(n)) return '✨';
+    if(/rüstung|schild|leder/.test(n)) return '🛡️';
+    return '✦';
+  }
   function renderScopes(){
     scopeList.innerHTML=scopes.map(c=>`<button type="button" data-scope="${esc(c.id)}" class="inventory-scope ${selected===c.id?'is-selected':''}" aria-pressed="${selected===c.id}">
       <span class="inventory-scope-pic">${c.image?`<img src="${esc(c.image)}" alt="" loading="lazy">`:'🎒'}</span>
-      <span>${esc(c.name)}</span></button>`).join('');
+      <span class="inventory-scope-label">${esc(c.name)}</span></button>`).join('');
   }
   function renderOwner(){
+    owner.classList.toggle('is-group', selected==='group');
     const person=scopes.find(s=>s.id===selected)||scopes[0];
     owner.innerHTML=`<div class="inventory-owner-pic">${person.image?`<img src="${esc(person.image)}" alt="${esc(person.alt||person.name)}">`:'🎒'}</div>
       <div><small>${selected==='group'?'GEMEINSAMER BESITZ':'PERSÖNLICHER RUCKSACK'}</small><h3>${esc(person.name)}</h3><span>${esc(person.subtitle)}</span></div>`;
@@ -149,13 +163,13 @@
     const editable=mode==='online'&&!busy;
     const items=data.items.filter(i=>i.scope===selected).slice().sort((a,b)=>a.name.localeCompare(b.name,'de'));
     itemList.innerHTML=items.length?items.map(item=>`<div class="inventory-item">
-      <div class="inventory-item-copy"><strong>${esc(item.name)}</strong><span>${esc(item.category||'Ausrüstung')}${item.note?' · '+esc(item.note):''}</span></div>
+      <span class="inventory-item-icon" aria-hidden="true">${itemIcon(item.name)}</span><div class="inventory-item-copy"><strong>${esc(item.name)}</strong><span>${esc(item.category||'Ausrüstung')}${item.note?' · '+esc(item.note):''}</span></div>
       <div class="inventory-item-tools">
         <button type="button" data-op="item" data-id="${esc(item.id)}" data-delta="-1" aria-label="${esc(item.name)}: eins abziehen" ${!editable||item.quantity<=0?'disabled':''}>−</button>
         <output>${number(item.quantity)}</output>
         <button type="button" data-op="item" data-id="${esc(item.id)}" data-delta="1" aria-label="${esc(item.name)}: eins hinzufügen" ${!editable?'disabled':''}>+</button>
         <button type="button" class="inventory-remove" data-op="remove" data-id="${esc(item.id)}" aria-label="${esc(item.name)} entfernen" title="Gegenstand löschen" ${!editable?'disabled':''}>×</button>
-      </div></div>`).join(''):'<p class="inventory-empty">Hier sind noch keine Gegenstände eingetragen.</p>';
+      </div></div>`).join(''):'<p class="inventory-empty">'+(selected==='group'?'Noch keine bestätigte Gruppenbeute. Hier könnt ihr später gemeinsam gefundene Gegenstände verwalten.':'Hier sind noch keine Gegenstände eingetragen.')+'</p>';
     addBtn.disabled=!editable;
     $('#inventory-footnote').textContent=mode==='online'?'Jeder Klick wird direkt online gespeichert. Andere Spieler sehen Änderungen nach wenigen Sekunden.':'Bestände aus den Charakterbögen, nicht der bestätigte aktuelle Kampagnenstand.';
   }

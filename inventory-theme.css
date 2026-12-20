@@ -1,0 +1,132 @@
+
+/* Magische Inventarkarten – passend zum freigegebenen 3-Handy-Entwurf.
+   Ergänzungen nach inventory.css; mobil und mit echtem Gruppenrucksack. */
+.inventory-section{position:relative;min-width:0;scroll-margin-top:24px;padding-top:62px;padding-bottom:100px}
+.inventory-section:before{content:"";position:absolute;inset:30px -14px 0;z-index:-1;pointer-events:none;border-radius:20px;background:radial-gradient(ellipse at 50% 5%,rgba(161,118,55,.15),transparent 60%),linear-gradient(180deg,rgba(17,48,35,.23),rgba(8,24,17,.08))}
+.inventory-app{min-width:0}
+.inventory-topline{flex-wrap:wrap;border-bottom:1px solid rgba(202,163,91,.38);padding:10px 0 16px}
+.inventory-topline:before{content:"✦";width:100%;text-align:center;display:block;color:#e3c180;font:28px/1 Georgia,serif;text-shadow:0 0 14px #9f704a}
+.inventory-topline>div:first-child{min-width:0}
+.inventory-topline h3{font-size:clamp(34px,4vw,47px);overflow-wrap:anywhere;letter-spacing:-.02em}
+.inventory-message{border-color:#b99757;border-radius:9px;background:linear-gradient(135deg,#2c3b2b,#1d2922)}
+.inventory-layout{grid-template-columns:210px minmax(0,1fr);gap:18px}
+.inventory-scopes{min-width:0;background:linear-gradient(155deg,#102b20,#0c2118);border:1px solid #9a7a48;padding:9px;box-shadow:inset 0 0 0 3px rgba(205,171,104,.09)}
+.inventory-scope{min-width:0;gap:10px;background:linear-gradient(115deg,#f3e7c9,#decba8);border:1px solid #ae9264;border-radius:7px;color:#2e2c22;padding:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.inventory-scope:not(.is-selected):hover{background:#f8ecd0;color:#262c21;border-color:#c8a772}
+.inventory-scope.is-selected{background:linear-gradient(125deg,#ecd59e,#e5ce9e);border-color:#e1b66c;color:#2c281e;box-shadow:inset 4px 0 #876031,0 0 0 1px rgba(226,181,99,.25)}
+.inventory-scope-pic{border:1px solid #9b7846;background:#22402e;border-radius:5px;width:62px;height:62px}
+.inventory-scope-pic img{object-fit:cover;object-position:center 25%}
+.inventory-scope[data-scope="group"] .inventory-scope-pic{background:radial-gradient(circle,#4c5035,#13291d);padding:4px}
+.inventory-scope[data-scope="group"] .inventory-scope-pic img{object-fit:contain}
+.inventory-scope-label{font:700 clamp(15px,1.8vw,19px)/1.07 var(--serif,Georgia,serif);overflow-wrap:anywhere}
+.inventory-content{min-width:0;gap:14px}
+.inventory-owner{position:relative;overflow:hidden;min-width:0;min-height:145px;border-color:#aa8650;border-radius:9px;background:radial-gradient(ellipse at 50% -40%,rgba(171,133,57,.23),transparent 70%),linear-gradient(135deg,#132e22,#0f251b);box-shadow:inset 0 0 0 3px rgba(234,197,120,.08),0 12px 25px rgba(0,0,0,.22)}
+.inventory-owner:before,.inventory-owner:after{content:"❧";position:absolute;color:#c6a567;opacity:.65;font:33px Georgia,serif}
+.inventory-owner:before{top:7px;right:13px}
+.inventory-owner:after{bottom:1px;right:13px;transform:rotate(180deg)}
+.inventory-owner>div:last-child{min-width:0}
+.inventory-owner-pic{width:105px;height:105px;background:linear-gradient(145deg,#244634,#0b2018);border:2px solid #c9aa67;box-shadow:0 4px 18px rgba(0,0,0,.27)}
+.inventory-owner-pic img{object-position:center 24%}
+.inventory-owner h3{font-size:clamp(30px,3.8vw,47px);line-height:1.04;overflow-wrap:anywhere}
+.inventory-owner span{display:inline-block;font:italic 17px/1.26 var(--serif,Georgia,serif);color:#e0c895;margin-top:8px}
+.inventory-owner.is-group{justify-content:center;text-align:center;gap:19px}
+.inventory-owner.is-group .inventory-owner-pic{background:radial-gradient(circle,#3c5635,#10261d);border-radius:16px;flex-shrink:0;padding:4px}
+.inventory-owner.is-group .inventory-owner-pic img{object-fit:contain;filter:drop-shadow(0 6px 5px #090e0a)}
+.inventory-owner.is-group span{background:#e5d0a6;color:#302919;padding:5px 16px;border-radius:10px;font:700 14px/1.3 var(--serif,Georgia,serif);margin-top:11px}
+.inventory-wallet,.inventory-gear{min-width:0;border:1px solid #af8d51;border-radius:9px;background:radial-gradient(ellipse at 50% 0,rgba(125,94,37,.1),transparent 55%),linear-gradient(145deg,#0e2d20,#10231a 70%,#102b21);color:#f0dfb8;padding:22px;box-shadow:inset 0 0 0 3px rgba(232,193,111,.08),0 12px 26px rgba(0,0,0,.24)}
+.inventory-panel-heading{border-bottom:1px solid rgba(223,180,102,.3);padding-bottom:12px;margin-bottom:16px}
+.inventory-panel-heading small{color:#bda16e}
+.inventory-panel-heading h4{color:#f1ddac;font-size:clamp(26px,3vw,34px)}
+.inventory-total small{color:#c4ac7f}
+.inventory-total strong{color:#f6dfa3;font-size:clamp(18px,2.1vw,25px)}
+.inventory-coins{gap:7px}
+.inventory-coin{background:linear-gradient(145deg,#132c21,#172820);border:1px solid #b19357;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(231,191,99,.09);padding:11px 5px 9px}
+.inventory-coin-top{color:#eed9a9}
+.inventory-coin-num{color:#f3e2be;font-size:clamp(19px,2.6vw,27px);line-height:1.15}
+.inventory-stepper button,.inventory-item-tools button{border:1px solid #bb9554;background:linear-gradient(#3a583c,#203726);color:#f5dfa4;min-height:31px;min-width:31px;border-radius:6px;touch-action:manipulation}
+.inventory-stepper button:not(:disabled):hover,.inventory-item-tools button:not(:disabled):hover{background:#50764d}
+.inventory-exchange{color:#d2ba84;margin:13px 0 0}
+.inventory-gear{padding:18px 18px 19px}
+.inventory-gear .inventory-panel-heading{border-bottom:0;margin-bottom:12px;padding-bottom:0}
+.inventory-add-trigger{border:1px solid #d5b06a;background:linear-gradient(125deg,#b89450,#6d512b);color:#fff3ca;border-radius:7px}
+.inventory-items{border:1px solid #b79967;border-radius:8px;padding:2px 15px;background:radial-gradient(circle at 5% 2%,rgba(255,255,255,.48),transparent 40%),linear-gradient(150deg,#f5e8ca,#e3d3b1);box-shadow:inset 0 0 0 3px rgba(255,249,230,.38),0 8px 18px rgba(0,0,0,.18)}
+.inventory-item{border-bottom:1px solid #ccba99;padding:12px 2px;gap:10px}
+.inventory-item:first-child{border-top:none}
+.inventory-item:last-child{border-bottom:0}
+.inventory-item-icon{display:grid;place-items:center;flex:none;width:36px;height:37px;border:1px solid #b9a37f;border-radius:7px;color:#5a4729;background:rgba(255,250,231,.5);font-size:22px}
+.inventory-item-copy strong{font-size:clamp(17px,2vw,22px);color:#332e22}
+.inventory-item-copy span{font-size:10px;color:#826c4c}
+.inventory-item-tools button{font-size:18px;min-width:32px;height:34px;background:linear-gradient(#335e40,#163a27)}
+.inventory-item-tools output{color:#2c382b}
+.inventory-item-tools button.inventory-remove{color:#754936;border-color:#bea583;opacity:.6;background:transparent}
+.inventory-footnote{color:#bfae89;text-align:center}
+.inventory-empty{margin:0;color:#776246;padding:26px 8px;line-height:1.5}
+.inventory-empty:before{content:"✧";display:block;text-align:center;font:36px Georgia,serif;color:#a88b5d}
+.inventory-add-form{border-color:#b89860;background:#e8d6b7;color:#3a3123}
+.chronik-bottom-nav{border-color:#c19a58;background:rgba(10,31,22,.98)}
+.chronik-bottom-nav a{gap:4px;color:#ead6a9}
+.chronik-bottom-nav a svg{height:26px;width:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chronik-bottom-nav a[aria-current="page"]{color:#f9d782;background:linear-gradient(transparent,rgba(199,155,73,.12));box-shadow:inset 0 -3px #d1a459}
+@media(max-width:980px){
+.inventory-layout{grid-template-columns:1fr;gap:11px}
+.inventory-scopes{display:flex;flex-direction:row;overflow-x:auto;gap:9px;padding:8px;overscroll-behavior-x:contain}
+.inventory-scope{display:grid;justify-items:center;align-content:start;flex:0 0 122px;padding:8px 5px 9px;min-height:112px;text-align:center;gap:5px}
+.inventory-scope.is-selected{box-shadow:inset 0 -4px #a77a35,0 0 0 1px rgba(228,185,108,.4)}
+.inventory-scope-pic{width:56px;height:56px}
+.inventory-scope-label{font-size:16px}
+}
+@media(max-width:620px){
+.inventory-section{padding-top:28px;padding-bottom:85px}
+.inventory-topline{padding:4px 0 12px;gap:8px;justify-content:center;text-align:center}
+.inventory-topline h3{font-size:clamp(32px,8.7vw,42px)}
+.inventory-topline>div:first-child{width:100%}
+.inventory-topline p{font-size:12px}
+.inventory-connection-status{align-self:center;justify-self:center;white-space:normal;text-align:center}
+.inventory-message{padding:12px;margin-bottom:15px}
+.inventory-scopes{border-radius:11px}
+.inventory-scope{flex-basis:107px;min-height:99px;padding:5px 5px 7px}
+.inventory-scope-pic{width:47px;height:47px}
+.inventory-scope-label{font-size:14px}
+.inventory-content{gap:11px}
+.inventory-owner{padding:16px 13px;gap:12px;min-height:123px}
+.inventory-owner h3{font-size:clamp(29px,7vw,36px)}
+.inventory-owner-pic{width:75px;height:75px}
+.inventory-owner.is-group{flex-direction:column;gap:5px;padding:14px 11px 18px;min-height:205px}
+.inventory-owner.is-group .inventory-owner-pic{width:95px;height:95px;margin:0 auto 5px}
+.inventory-owner.is-group h3{font-size:clamp(30px,8.3vw,41px);margin-top:3px}
+.inventory-owner.is-group span{font-size:14px;padding:5px 13px;margin-top:6px}
+.inventory-wallet,.inventory-gear{padding:14px 10px}
+.inventory-panel-heading{gap:7px}
+.inventory-panel-heading h4{font-size:clamp(24px,6.6vw,31px)}
+.inventory-total strong{font-size:18px}
+.inventory-coins{gap:4px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.inventory-coin{padding:7px 2px}
+.inventory-coin-top{gap:2px;font-size:9px}
+.inventory-coin-badge{width:15px;height:15px;font-size:9px}
+.inventory-coin-num{font-size:clamp(16px,5vw,22px);margin:7px 0}
+.inventory-stepper{gap:3px}
+.inventory-stepper button{padding:0;min-width:22px;min-height:29px;height:29px;font-size:17px}
+.inventory-gear .inventory-panel-heading{flex-wrap:wrap}
+.inventory-add-trigger{padding:8px 9px}
+.inventory-items{padding:1px 8px}
+.inventory-item{gap:7px;padding:10px 0}
+.inventory-item-icon{width:26px;height:29px;font-size:18px}
+.inventory-item-copy strong{font-size:17px;line-height:1.13}
+.inventory-item-copy span{font-size:9px}
+.inventory-item-tools{gap:3px}
+.inventory-item-tools button{min-width:25px;height:30px;min-height:30px;font-size:16px;padding:0}
+.inventory-item-tools output{min-width:22px;font-size:16px}
+.inventory-item-tools button.inventory-remove{min-width:21px;margin-left:1px}
+.chronik-bottom-nav{padding-inline:7px}
+}
+@media(max-width:355px){
+.inventory-scope{flex-basis:99px}
+.inventory-owner.is-group h3{font-size:29px}
+.inventory-item-icon{display:none}
+.inventory-item-copy strong{font-size:16px}
+.inventory-item-tools button{min-width:24px}
+.inventory-item-tools output{min-width:21px}
+.inventory-stepper button{min-width:21px}
+.inventory-panel-heading h4{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){.inventory-scope{transition:none!important}}
