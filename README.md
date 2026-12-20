@@ -123,7 +123,7 @@ Heela und Asphodel sowie ein gemeinsamer **Gruppenrucksack mit Gruppenkasse** au
 - **Handel:** Neuer Reiter neben `Rucksack`. Händler können im DM-Modus mit Name, Beschreibung, öffentlich erreichbarer **HTTPS-Bildadresse**, Verkaufspreis in GM/SM/KM und begrenztem Warenbestand angelegt werden. Eine Kauffunktion aktualisiert Bestände, Geldbeutel und Handelsvorrat transaktionssicher.
 - **DM-Zugang:** Separater geheimer Einladungslink `#dm=<code>`; kein Benutzerkonto. Der Gruppenlink `#gruppe=<code>` bleibt ebenfalls erforderlich, um als Spieler einzukaufen. Der Code ist ein Besitznachweis und darf nicht öffentlich geteilt werden.
 - **Leseschrift:** `inventory-upgrade.css` und `reader-settings.js` gestalten Murtaghs Erzählung mit normalgewichtiger Buchschrift, längeren Zeilenabständen und lokal gespeicherter A−/A+-Einstellung.
-- Backend:`supabase/inventory_setup.sql` + `supabase/inventory_v2.sql`. Die Daten werden nicht als GitHub-Commits bei jedem Klick gespeichert.
+- Backend: `supabase/inventory_setup.sql` + `supabase/inventory_v2.sql` + `supabase/icon_seed.sql` (einmalige Auswahl passender Startausrüstungs-Symbole, ohne später angepasste Icons zu überschreiben). Die Daten werden nicht als GitHub-Commits bei jedem Klick gespeichert.
 - Händlerporträts: Der DM kann eine HTTPS-Bildadresse angeben **oder direkt PNG/JPG/WebP bis 4 MB hochladen**. Für den geschützten Bild-Upload dient die Edge Function `chronik-merchant-upload` und der öffentliche Supabase-Storage-Bucket `chronik-merchant-portraits`; der DM-Code wird serverseitig geprüft. Öffentlich hochgeladene Händlerbilder sind für Websitebesucher sichtbar.
 - Echtgeld- oder Anmeldesysteme sind **nicht** Bestandteil der App.
 
