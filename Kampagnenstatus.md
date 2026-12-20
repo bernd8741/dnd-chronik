@@ -1,6 +1,6 @@
 # Kampagnenstatus – Die Chronik der vier Gefährten
 
-**Stand:** 19.12.2026  
+**Stand:** 20.12.2026  
 **Regelwerk:** D&D 2024  
 **Zentrale Datei:** `Kampagnenstatus.md` im Branch `kampagnenstatus` des Repositories `bernd8741/dnd-chronik`  
 **Sichtbarkeit:** Das Repository und dieser Branch sind **öffentlich auf GitHub**. Diese Datei enthält auch Informationen, die nicht auf der öffentlichen Website oder in öffentlichen Chronikkapiteln erscheinen sollen. Der Spieler hat die Ablage in diesem öffentlichen Repository ausdrücklich erlaubt.  
@@ -100,7 +100,9 @@ Aus den bestätigten Vorgeschichten bekannt: Waldhütte von Murtagh, Heimat-Sump
 
 ## Gruppeninventar, Beute und wichtige Gegenstände
 
-*Noch keine gemeinsamen Funde oder Beute aus Spielsitzungen erfasst. Individuelle Ausrüstung steht in den jeweiligen Charakterbögen.*
+**Bestätigter Questgegenstand aus Kapitel I – „Das versiegte Wunder“:** Eine **blaue, leicht faulige Schuppe drakonischen Ursprungs** wurde nach dem Kutschenüberfall gefunden. **Gamakichi nahm sie an sich.** Der Spieler hat sie am 20.12.2026 ausdrücklich als **Gruppen-Questgegenstand** eingeordnet; sie wird im gemeinsamen Inventar mit Gamakichi als Träger geführt. Weitere mitgenommene Questgegenstände sind derzeit nicht bestätigt.
+
+**Persönliche Ausrüstung und Geld:** Die Charakterbögen sind die Quelle der bestätigten Startwerte. Das gemeinsam online geführte Inventar kann während der Spielrunden von den Spielern verändert werden; abweichende Live-Werte gelten nicht ohne Spielbestätigung als neue Chronik-Ereignisse. Ältere Ausgangswerte nicht mit aktuellem Besitz verwechseln.
 
 ## Offene Entscheidungen und nächste Spielsitzung
 
