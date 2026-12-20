@@ -10,7 +10,8 @@
 
   const config = window.CHRONIK_INVENTORY_CONFIG || {};
   const configured = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.projectUrl || '')
-    && typeof config.publicKey === 'string' && config.publicKey.length > 12;
+    && typeof config.publicKey === 'string' && config.publicKey.length > 12
+    && !config.publicKey.startsWith('sb_secret_');
   const scopes = [
     {id:'group', name:'Gruppenrucksack', subtitle:'Gemeinsam für alle'},
     ...content.characters.map(c => ({id:c.id,name:c.name,subtitle:c.characterClass,image:c.image,alt:c.imageAlt}))
@@ -170,7 +171,7 @@
     const timer=setTimeout(()=>ctrl.abort(),12000);
     try{
       const res=await fetch(config.projectUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{
-        method:'POST',headers:{'Content-Type':'application/json','apikey':config.publicKey,'Authorization':'Bearer '+config.publicKey},
+        method:'POST',headers:{'Content-Type':'application/json','apikey':config.publicKey},
         body:JSON.stringify({...args,p_key:credential}),signal:ctrl.signal,cache:'no-store'
       });
       const json=await res.json().catch(()=>({message:'Ungültige Serverantwort'}));
