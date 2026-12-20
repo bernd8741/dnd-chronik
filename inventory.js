@@ -184,9 +184,9 @@
     itemList.innerHTML=items.length?items.map(item=>`<div class="inventory-item">
       <span class="inventory-item-icon" aria-hidden="true">${esc(item.icon||itemIcon(item.name))}</span><div class="inventory-item-copy"><strong>${esc(item.name)} ${item.is_quest?'<span class="inventory-quest-label" title="Questgegenstand">🔒 Quest</span>':''}</strong><span>${esc(item.category||'Ausrüstung')}${item.carried_by?' · bei '+esc(scopes.find(s=>s.id===item.carried_by)?.name||item.carried_by):''}${item.note?' · '+esc(item.note):''}</span></div>
       <div class="inventory-item-tools">
-        <button type="button" data-op="item" data-id="${esc(item.id)}" data-delta="-1" aria-label="${esc(item.name)}: eins abziehen" ${!editable||item.quantity<=0?'disabled':''}>−</button>
+        <button type="button" data-op="item" data-id="${esc(item.id)}" data-delta="-1" aria-label="${esc(item.name)}: eins abziehen" ${!editable||item.quantity<=0||item.is_quest?'disabled':''}>−</button>
         <output>${number(item.quantity)}</output>
-        <button type="button" data-op="item" data-id="${esc(item.id)}" data-delta="1" aria-label="${esc(item.name)}: eins hinzufügen" ${!editable?'disabled':''}>+</button>
+        <button type="button" data-op="item" data-id="${esc(item.id)}" data-delta="1" aria-label="${esc(item.name)}: eins hinzufügen" ${!editable||item.is_quest?'disabled':''}>+</button>
         <button type="button" class="inventory-edit" data-op="edit" data-id="${esc(item.id)}" aria-label="${esc(item.name)} bearbeiten" title="Bearbeiten" ${!editable?'disabled':''}>✎</button><button type="button" class="inventory-remove" data-op="remove" data-id="${esc(item.id)}" aria-label="${esc(item.name)} entfernen" title="${item.is_quest?'Questgegenstand gesperrt':'Gegenstand löschen'}" ${!editable||item.is_quest?'disabled':''}>×</button>
       </div></div>`).join(''):'<p class="inventory-empty">'+(selected==='group'?'Noch keine bestätigte Gruppenbeute. Hier könnt ihr später gemeinsam gefundene Gegenstände verwalten.':'Hier sind noch keine Gegenstände eingetragen.')+'</p>';
     addBtn.disabled=!editable;

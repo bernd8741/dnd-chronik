@@ -330,8 +330,8 @@ returns jsonb language plpgsql security definer set search_path=''
 as $$
 declare v_offer chronik_private.offers%rowtype;
  v_wallet chronik_private.wallets%rowtype;
- v_total bigint;v_remaining bigint;v_charge bigint;v_item uuid;
- v_pp int;v_gp int;v_ep int;v_sp int;v_cp int;
+ v_total bigint;v_need bigint;v_charge bigint;v_change bigint;v_item uuid;
+ v_pp int;v_gp int;v_ep int;v_sp int;v_cp int;v_take int;
 begin
  perform chronik_private.assert_key(p_key);
  if p_scope not in ('group','murtagh','gamakichi','heela','asphodel')
@@ -346,11 +346,20 @@ begin
  v_total=v_wallet.pp::bigint*1000+v_wallet.gp::bigint*100+v_wallet.ep::bigint*50+v_wallet.sp::bigint*10+v_wallet.cp;
  v_charge=v_offer.price_cp::bigint*p_quantity;
  if v_total<v_charge then raise exception 'Nicht genügend Münzen'; end if;
- v_remaining=v_total-v_charge;
- v_pp=(v_remaining/1000)::int;v_remaining=v_remaining%1000;
- v_gp=(v_remaining/100)::int;v_remaining=v_remaining%100;
- v_ep=(v_remaining/50)::int;v_remaining=v_remaining%50;
- v_sp=(v_remaining/10)::int;v_cp=(v_remaining%10)::int;
+ -- Prefer paying with the smallest available coins, preserving all other denominations.
+ -- Only the coins involved in the purchase are changed; change is returned in GP/SP/CP,
+ -- never silently converting the entire wallet to platinum.
+ v_pp=v_wallet.pp;v_gp=v_wallet.gp;v_ep=v_wallet.ep;v_sp=v_wallet.sp;v_cp=v_wallet.cp;
+ v_need=v_charge;
+ v_take=least(v_cp::bigint,greatest(v_need,0))::int; v_cp=v_cp-v_take;v_need=v_need-v_take;
+ v_take=least(v_sp::bigint,(greatest(v_need,0)+9)/10)::int;v_sp=v_sp-v_take;v_need=v_need-v_take::bigint*10;
+ v_take=least(v_ep::bigint,(greatest(v_need,0)+49)/50)::int;v_ep=v_ep-v_take;v_need=v_need-v_take::bigint*50;
+ v_take=least(v_gp::bigint,(greatest(v_need,0)+99)/100)::int;v_gp=v_gp-v_take;v_need=v_need-v_take::bigint*100;
+ v_take=least(v_pp::bigint,(greatest(v_need,0)+999)/1000)::int;v_pp=v_pp-v_take;v_need=v_need-v_take::bigint*1000;
+ if v_need>0 then raise exception 'Wechselgeldberechnung fehlgeschlagen'; end if;
+ v_change=-v_need;
+ v_gp=v_gp+(v_change/100)::int;v_change=v_change%100;
+ v_sp=v_sp+(v_change/10)::int;v_cp=v_cp+(v_change%10)::int;
  update chronik_private.wallets set pp=v_pp,gp=v_gp,ep=v_ep,sp=v_sp,cp=v_cp,updated_at=now()
  where scope=p_scope;
  update chronik_private.offers set stock=stock-p_quantity where id=p_offer_id;
@@ -385,3 +394,24 @@ $security$;
 
 -- No direct SELECT/UPDATE on private tables, only access via checked RPC.
 revoke all on all tables in schema chronik_private from public,anon,authenticated;
+
+
+-- Prevent accidental consumption of protected quest items through the minus button.
+create or replace function public.chronik_adjust_item(
+ p_key text,p_id uuid,p_delta integer)
+returns jsonb language plpgsql security definer set search_path=''
+as $$
+declare v_scope text;
+begin
+ perform chronik_private.assert_key(p_key);
+ if p_delta is null or p_delta not between -10000 and 10000 or p_delta=0
+ then raise exception 'Ungültige Mengenänderung'; end if;
+ update chronik_private.items set quantity=quantity+p_delta,updated_at=now()
+ where id=p_id and quantity+p_delta between 0 and 99999999
+   and not is_quest
+ returning scope into v_scope;
+ if not found then raise exception 'Questgegenstand geschützt oder Menge ungültig'; end if;
+ insert into chronik_private.change_log(action,scope,detail)
+ values('item',v_scope,jsonb_build_object('id',p_id,'delta',p_delta));
+ return public.chronik_get_state(p_key);
+end; $$;
