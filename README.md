@@ -81,7 +81,7 @@ Dieses Repository und die Website sind **öffentlich**. Geheime Charakterinforma
 Der Prolog und das freigegebene **Kapitel I** (Auftakt der vier Gefährten in einer Taverne) sind veröffentlicht. Die Porträts aller vier Gefährten sind eingebunden. Asphodels öffentliches Profil bleibt spoilerfrei. Gamakichis aktuelle verbindliche Bildreferenz ist `assets/characters/gamakichi.webp`; das vorherige Bild wurde ersetzt. Das aktuelle Tavernen-Gruppenbild liegt unter `assets/chapters/kapitel-01/cover.webp` (alter Beispielentwurf in der Git-Historie).
 
 
-## Gruppeninventar und Münzen (Version 1)
+## Gruppeninventar, Münzwechsel und Handel (Version 2)
 
 Die Website enthält eine fest angezeigte Navigation (**Chronik**, **Charaktere**, **Inventar**).
 Unter **Inventar** lassen sich persönliche Rucksäcke von Murtagh, Gamakichi,
@@ -113,13 +113,23 @@ Heela und Asphodel sowie ein gemeinsamer **Gruppenrucksack mit Gruppenkasse** au
 - Die veröffentlichte Website bleibt weiterhin auf GitHub Pages.
   Veränderungen im Inventar müssen **nicht** über neue GitHub-Commits laufen.
 
-### Gemeinsame Speicherung aktivieren (einmalig)
 
-**Stand bei Bereitstellung:** Die Frontend-Oberfläche und die sichere SQL-Basis
-sind vorbereitet. Die LIVE-Synchronisierung kann erst funktionieren, wenn ein
-Supabase-Projekt verbunden und die Datenbank eingerichtet ist.
-Bis dahin zeigt die Website eine ausdrücklich gekennzeichnete **read-only Vorschau**
-und erlaubt keine irreführenden Plus/Minus-Buchungen.
+### Erweiterungen der zweiten Version (20. Dezember 2026)
+
+- Live-Datenbank: Supabase-Projekt **D&D Chronik – Gruppeninventar**, Region `eu-central-1`; Browser-Konfiguration ausschließlich über den öffentlichen Publishable Key in `inventory-config.js`. Die Gruppen- und DM-Codes sind **niemals** in GitHub abzulegen.
+- Jeder Gegenstand hat Kategorie, editierbares Symbol, optionale Beschreibung, optionalen Träger und Questgegenstand-Kennzeichnung. Kategorien können neu angelegt und als Untergruppen gefiltert werden; Gruppen-/persönliche Inventare sind getrennt und Gegenstände können übertragen werden.
+- **Questgegenstand:** Die bestätigte blaue, leicht faulige Drachenschuppe (Kapitel I) wird im Gruppeninventar geführt, von Gamakichi getragen. Questgegenstände sind vor direktem Löschen und Übertragen geschützt.
+- **Münz-Wechselstube:** Exakter Werterhalt in der Datenbank durch atomare Umrechnung zwischen KM/SM/EM/GM/PM. Bei Käufen werden Münzen und Wechselgeld serverseitig im gleichen Vorgang verrechnet.
+- **Handel:** Neuer Reiter neben `Rucksack`. Händler können im DM-Modus mit Name, Beschreibung, öffentlich erreichbarer **HTTPS-Bildadresse**, Verkaufspreis in GM/SM/KM und begrenztem Warenbestand angelegt werden. Eine Kauffunktion aktualisiert Bestände, Geldbeutel und Handelsvorrat transaktionssicher.
+- **DM-Zugang:** Separater geheimer Einladungslink `#dm=<code>`; kein Benutzerkonto. Der Gruppenlink `#gruppe=<code>` bleibt ebenfalls erforderlich, um als Spieler einzukaufen. Der Code ist ein Besitznachweis und darf nicht öffentlich geteilt werden.
+- **Leseschrift:** `inventory-upgrade.css` und `reader-settings.js` gestalten Murtaghs Erzählung mit normalgewichtiger Buchschrift, längeren Zeilenabständen und lokal gespeicherter A−/A+-Einstellung.
+- Backend:`supabase/inventory_setup.sql` + `supabase/inventory_v2.sql`. Die Daten werden nicht als GitHub-Commits bei jedem Klick gespeichert.
+- Händlerporträts: In der ersten Version eine HTTPS-Bildadresse angeben (zum Beispiel aus dem freigegebenen Websitebildordner). Noch kein direkter Bilddatei-Upload über den Browser.
+- Echtgeld- oder Anmeldesysteme sind **nicht** Bestandteil der App.
+
+### Gemeinsame Speicherung – Einrichtung (bereits vorgenommen)
+
+**Aktueller Stand:** Das Supabase-Projekt und die Datenbankfunktionen sind eingerichtet. Ohne privaten Gruppenlink bleibt die Ansicht absichtlich schreibgeschützt. Mit dem Link werden gemeinsame Buchungen aktiviert.
 
 1. In Supabase ein Projekt verbinden; über den verbundenen Supabase-Zugang
    das SQL aus `supabase/inventory_setup.sql` ausführen.

@@ -1,0 +1,65 @@
+/* Inventar V2 – Kategorien, Bilder/Symbole, Einzelaktionen, Wechselkasse */
+.inventory-filter-row{display:flex;justify-content:flex-end;margin:0 0 11px}
+.inventory-filter-row label{display:flex;align-items:center;gap:8px;color:#e5ca93;font-size:12px;font-weight:600}
+.inventory-filter-row select{min-width:0;max-width:230px;padding:8px 10px;border:1px solid #ba955d;border-radius:6px;color:#332c20;background:#f0dfbf}
+.inventory-quest-label{display:inline-block;padding:2px 6px;border-radius:8px;border:1px solid #a87a49;color:#75512d;font:700 10px/1.1 var(--sans,Arial,sans-serif);white-space:nowrap;vertical-align:middle}
+.inventory-item-tools button.inventory-edit{margin-left:3px;background:#d7c39b;color:#4b3b22;border:1px solid #a98d65}
+.inventory-item-tools button.inventory-edit:hover{background:#e8d8ba}
+.inventory-item-tools button.inventory-remove:disabled{opacity:.22}
+.inventory-quest-check{display:flex!important;align-items:center;gap:8px}
+.inventory-quest-check input{width:auto!important;height:18px;accent-color:#72542c}
+.inventory-exchange-panel{padding:12px;margin:17px 0 6px;border:1px solid #af8d56;border-radius:8px;background:rgba(13,36,26,.76)}
+.inventory-exchange-panel h5{font:600 23px/1.2 var(--serif,Georgia,serif);color:#e9cf9b;margin:0 0 4px}
+.inventory-exchange-panel p{font:italic 14px/1.35 var(--serif,Georgia,serif);color:#ddc39b;margin:3px 0 9px}
+#inventory-exchange-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:end}
+#inventory-exchange-form label{display:grid;gap:4px;min-width:0;color:#e0c99a;font-size:11px}
+#inventory-exchange-form input,#inventory-exchange-form select{min-width:0;width:100%;border:1px solid #ad8b56;border-radius:6px;padding:9px 5px;background:#eaddbc;color:#24271d;font-size:13px}
+#inventory-exchange-preview{grid-column:span 2;color:#f5dc9b;font:600 17px/1.2 var(--serif,Georgia,serif);padding:9px 0}
+#inventory-exchange-submit{border:1px solid #d5b875;background:#456b45;color:#fff4d0;border-radius:6px;padding:10px 6px;font-weight:700;cursor:pointer}
+#inventory-exchange-submit:disabled{opacity:.4;cursor:default}
+.inventory-form-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inventory-form-fields label{min-width:0}
+.inventory-edit-dialog{border:2px solid #b68b53;border-radius:13px;background:#eadbc0;color:#2c2d21;padding:23px;width:min(510px,calc(100% - 24px));max-height:85dvh;overflow-y:auto;box-shadow:0 20px 70px rgba(0,0,0,.7)}
+.inventory-edit-dialog::backdrop{background:rgba(0,0,0,.68)}
+.inventory-edit-dialog h3{margin:0 0 13px;color:#3b321e;font:600 35px var(--serif,Georgia,serif)}
+.inventory-edit-dialog h4{margin:0 0 8px;color:#3b321e;font:600 24px var(--serif,Georgia,serif)}
+.inventory-edit-dialog form{display:grid;gap:10px}
+.inventory-edit-dialog label{display:grid;gap:3px;color:#5a4831;font:700 12px var(--sans,Arial,sans-serif)}
+.inventory-edit-dialog input,.inventory-edit-dialog select{width:100%;min-width:0;padding:10px;border:1px solid #af9569;border-radius:5px;background:#fff9e9;color:#262c20;font:14px var(--sans,Arial,sans-serif)}
+.inventory-edit-dialog .inventory-form-actions{gap:9px}
+.inventory-edit-dialog button{cursor:pointer;border:1px solid #916d3e;background:#37543a;color:#f7e9c3;border-radius:5px;padding:10px}
+.inventory-edit-dialog button[type=button]{background:#e7d8b8;color:#52432a}
+.inventory-edit-dialog hr{margin:20px 0;border:0;border-top:1px solid #bca77d}
+#inventory-transfer-form button{background:#446848}
+@media(max-width:620px){
+.inventory-filter-row{justify-content:stretch}
+.inventory-filter-row label{width:100%;justify-content:space-between}
+.inventory-filter-row select{max-width:65%}
+.inventory-form-fields{grid-template-columns:1fr}
+.inventory-form-fields label:first-child,.inventory-form-fields label:last-child{grid-column:auto}
+.inventory-gear .inventory-item-tools{gap:2px}
+.inventory-item-tools button.inventory-edit{min-width:24px;padding:0}
+.inventory-item-tools button.inventory-remove{min-width:19px}
+#inventory-exchange-form{gap:5px}
+#inventory-exchange-form input,#inventory-exchange-form select{font-size:12px}
+#inventory-exchange-preview{font-size:15px}
+.inventory-edit-dialog{padding:15px}
+}
+
+/* Lesetypografie v2: ruhiger, leichter, besser gegliederter Romantext */
+.reader-content h3{font-weight:600;line-height:1.04}
+.reader-prose{font-family:Georgia,'Palatino Linotype','Book Antiqua',serif;font-size:var(--chronik-reader-size,19px);font-weight:400;line-height:1.77;letter-spacing:.002em;color:#3c3b32;max-width:68ch;margin-inline:auto;hyphens:auto;overflow-wrap:break-word}
+.reader-prose p{font:inherit;margin:0 0 1.02em;letter-spacing:inherit}
+.reader-prose p+p{margin-top:.55em}
+.reader-prose p:first-of-type:first-letter{float:none;font-size:inherit;line-height:inherit;margin:0;color:inherit;font-weight:400}
+.reader-prose strong,.reader-prose b{font-weight:600;color:#36382e}
+.reader-type-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 22px;padding:8px 11px;border:1px solid #cbb997;border-radius:7px;color:#6b5638;background:rgba(255,251,238,.5)}
+.reader-type-controls span{font:600 11px var(--sans,Arial,sans-serif);letter-spacing:.05em}
+.reader-type-buttons{display:flex;align-items:center;gap:7px}
+.reader-type-buttons button{border:1px solid #9a7f51;background:#e4d7b8;border-radius:5px;color:#483823;min-width:39px;min-height:34px;cursor:pointer;font:700 17px/1 Arial,sans-serif}
+.reader-type-buttons output{min-width:42px;text-align:center;font:700 12px Arial,sans-serif}
+@media(max-width:620px){
+.reader-prose{line-height:1.75;max-width:none;letter-spacing:0}
+.reader-prose p{margin-bottom:1.1em}
+.reader-type-controls{padding:8px}
+}

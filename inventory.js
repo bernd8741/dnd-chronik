@@ -53,6 +53,8 @@
   if (!scopes.some(s=>s.id===selected)) selected='group';
   let secret = readStored('chronik-inventory-group');
   let data=preview, mode=configured?'invite':'preview', busy=false, polling=false, errorText='', addOpen=false;
+  let editingItem=null;
+  const iconOptions=['🎒','⚔️','🛡️','🍖','🧪','💎','📜','✨','🛠️','📦','🔥','🪢','🗝️','🐉','🪙','🧴','🏹','📚','🗺️','🪓','🍄','🌿','🕯️'];
   let invited='';
   const match=decodeURIComponent(location.hash).match(/^#gruppe=([A-Za-z0-9_-]{32,128})$/);
   if (match) {
@@ -76,7 +78,7 @@
           <div class="inventory-panel-heading"><div><small>MÜNZEN</small><h4 id="inventory-wallet-title">Geldbeutel</h4></div>
             <div class="inventory-total" id="inventory-total"></div></div>
           <div class="inventory-coins" id="inventory-coins"></div>
-          <p class="inventory-exchange">1 PM = 10 GM · 1 GM = 2 EM = 10 SM = 100 KM</p>
+          <div class="inventory-exchange-panel" id="inventory-exchange-panel"><h5>↔ Münzen wechseln</h5><p>Der Gesamtwert bleibt gleich. Zum Beispiel 1 GM → 2 EM.</p><form id="inventory-exchange-form"><label>Von <select name="from" aria-label="Münzsorte abgeben"></select></label><label>Nach <select name="to" aria-label="Münzsorte erhalten"></select></label><label>Anzahl <input name="amount" type="number" min="1" max="1000000" value="1" required></label><output id="inventory-exchange-preview" aria-live="polite"></output><button type="submit" id="inventory-exchange-submit" disabled>Wechseln</button></form></div><p class="inventory-exchange">1 PM = 10 GM · 1 GM = 2 EM = 10 SM = 100 KM</p>
         </section>
         <section class="inventory-gear" aria-labelledby="inventory-gear-title">
           <div class="inventory-panel-heading"><div><small>AUSRÜSTUNG</small><h4 id="inventory-gear-title">Gegenstände</h4></div>
@@ -85,12 +87,12 @@
             <div class="inventory-form-fields">
               <label>Gegenstand<input name="name" maxlength="120" required placeholder="z. B. Fackeln"></label>
               <label>Anzahl<input name="quantity" type="number" min="1" max="99999999" value="1" required></label>
-              <label>Kategorie<select name="category"><option>Ausrüstung</option><option>Verbrauch</option><option>Waffen</option><option>Rüstung</option><option>Werkzeuge</option><option>Sonstiges</option></select></label>
+              <label>Kategorie<select name="category" id="inventory-category-select"></select></label><label>Neue Kategorie (optional)<input name="newcategory" maxlength="60" placeholder="z. B. Edelsteine"></label><label>Symbol<select name="icon"></select></label><label>Eigenes Symbol<input name="customicon" maxlength="40" placeholder="z. B. 🐉"></label><label class="inventory-quest-check"><input name="isquest" type="checkbox"> Questgegenstand 🔒</label><label>Getragen von<select name="carrier"><option value="">Niemand / Gruppe</option><option value="murtagh">Murtagh</option><option value="gamakichi">Gamakichi</option><option value="heela">Heela</option><option value="asphodel">Asphodel</option></select></label>
               <label>Notiz (optional)<input name="note" maxlength="500" placeholder="Besonderheit, Fundort ..."></label>
             </div>
             <div class="inventory-form-actions"><button type="button" id="inventory-add-cancel">Abbrechen</button><button type="submit">Hinzufügen</button></div>
           </form>
-          <div class="inventory-items" id="inventory-items"></div>
+<div class="inventory-filter-row"><label>Untergruppe <select id="inventory-category-filter"><option value="">Alle Kategorien</option></select></label></div><div class="inventory-items" id="inventory-items"></div>
           <p class="inventory-footnote" id="inventory-footnote"></p>
         </section>
       </div>
@@ -98,6 +100,19 @@
   const $ = sel => root.querySelector(sel);
   const scopeList=$('#inventory-scopes'),owner=$('#inventory-owner'),walletCoins=$('#inventory-coins');
   const itemList=$('#inventory-items'),form=$('#inventory-add-form'),addBtn=$('#inventory-add-trigger');
+  const exchangeForm=$('#inventory-exchange-form');
+  const editPanel=document.createElement('dialog');
+  editPanel.className='inventory-edit-dialog';
+  editPanel.setAttribute('aria-label','Gegenstand bearbeiten');
+  editPanel.innerHTML='<form method="dialog" id="inventory-edit-form"><h3>Gegenstand bearbeiten</h3><label>Name<input name="name" maxlength="120" required></label><label>Kategorie<select name="category"></select></label><label>Symbol<select name="icon"></select></label><label>Eigenes Symbol<input name="customicon" maxlength="40" placeholder="z. B. 🐉"></label><label>Notiz<input name="note" maxlength="500"></label><label class="inventory-quest-check"><input type="checkbox" name="isquest"> Questgegenstand 🔒</label><label>Trägt<select name="carrier"><option value="">Niemand / Gruppe</option><option value="murtagh">Murtagh</option><option value="gamakichi">Gamakichi</option><option value="heela">Heela</option><option value="asphodel">Asphodel</option></select></label><div class="inventory-form-actions"><button type="button" id="inventory-edit-cancel">Abbrechen</button><button type="submit">Änderung speichern</button></div></form><hr><form method="dialog" id="inventory-transfer-form"><h4>In anderen Rucksack legen</h4><label>Zum Rucksack<select name="destination"></select></label><label>Anzahl<input name="quantity" type="number" min="1" value="1"></label><button type="submit">Übertragen</button></form>';
+  document.body.appendChild(editPanel);
+  const editForm=editPanel.querySelector('#inventory-edit-form');
+  const transferForm=editPanel.querySelector('#inventory-transfer-form');
+  const iconSelectOptions=()=>iconOptions.map(icon=>'<option value="'+esc(icon)+'">'+esc(icon)+'</option>').join('');
+  const categorySelectOptions=()=>((data.categories||[]).map(c=>c.name).filter(Boolean).map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join('')||'<option>Standardausrüstung</option>');
+  form.elements.namedItem('icon').innerHTML=iconSelectOptions();
+  form.elements.namedItem('category').innerHTML=categorySelectOptions();
+  editForm.elements.namedItem('icon').innerHTML=iconSelectOptions();
 
   function renderMessage(){
     const el=$('#inventory-message');
@@ -150,7 +165,7 @@
     const w=data.wallets.find(w=>w.scope===selected)||{scope:selected,cp:0,sp:0,ep:0,gp:0,pp:0};
     const editable=mode==='online'&&!busy;
     $('#inventory-total').innerHTML=`<small>GESAMTWERT</small><strong>${formattedGold(w)}</strong>`;
-    walletCoins.innerHTML=coins.map(c=>{
+    walletCoins.innerHTML=coins.map((c,index)=>{
       const val=Number(w[c.id])||0;
       return `<div class="inventory-coin"><div class="inventory-coin-top"><span class="inventory-coin-badge" data-denom="${c.id}" aria-hidden="true">${c.icon}</span><span>${c.short}</span></div>
         <strong class="inventory-coin-num">${number(val)}</strong><div class="inventory-stepper">
@@ -161,20 +176,28 @@
   }
   function renderItems(){
     const editable=mode==='online'&&!busy;
-    const items=data.items.filter(i=>i.scope===selected).slice().sort((a,b)=>a.name.localeCompare(b.name,'de'));
+    const filter=$('#inventory-category-filter').value;
+    const items=data.items.filter(i=>i.scope===selected&&(!filter||i.category===filter)).slice().sort((a,b)=>String(a.category).localeCompare(String(b.category),'de')||a.name.localeCompare(b.name,'de'));
     itemList.innerHTML=items.length?items.map(item=>`<div class="inventory-item">
-      <span class="inventory-item-icon" aria-hidden="true">${itemIcon(item.name)}</span><div class="inventory-item-copy"><strong>${esc(item.name)}</strong><span>${esc(item.category||'Ausrüstung')}${item.note?' · '+esc(item.note):''}</span></div>
+      <span class="inventory-item-icon" aria-hidden="true">${esc(item.icon||itemIcon(item.name))}</span><div class="inventory-item-copy"><strong>${esc(item.name)} ${item.is_quest?'<span class="inventory-quest-label" title="Questgegenstand">🔒 Quest</span>':''}</strong><span>${esc(item.category||'Ausrüstung')}${item.carried_by?' · bei '+esc(scopes.find(s=>s.id===item.carried_by)?.name||item.carried_by):''}${item.note?' · '+esc(item.note):''}</span></div>
       <div class="inventory-item-tools">
         <button type="button" data-op="item" data-id="${esc(item.id)}" data-delta="-1" aria-label="${esc(item.name)}: eins abziehen" ${!editable||item.quantity<=0?'disabled':''}>−</button>
         <output>${number(item.quantity)}</output>
         <button type="button" data-op="item" data-id="${esc(item.id)}" data-delta="1" aria-label="${esc(item.name)}: eins hinzufügen" ${!editable?'disabled':''}>+</button>
-        <button type="button" class="inventory-remove" data-op="remove" data-id="${esc(item.id)}" aria-label="${esc(item.name)} entfernen" title="Gegenstand löschen" ${!editable?'disabled':''}>×</button>
+        <button type="button" class="inventory-edit" data-op="edit" data-id="${esc(item.id)}" aria-label="${esc(item.name)} bearbeiten" title="Bearbeiten" ${!editable?'disabled':''}>✎</button><button type="button" class="inventory-remove" data-op="remove" data-id="${esc(item.id)}" aria-label="${esc(item.name)} entfernen" title="${item.is_quest?'Questgegenstand gesperrt':'Gegenstand löschen'}" ${!editable||item.is_quest?'disabled':''}>×</button>
       </div></div>`).join(''):'<p class="inventory-empty">'+(selected==='group'?'Noch keine bestätigte Gruppenbeute. Hier könnt ihr später gemeinsam gefundene Gegenstände verwalten.':'Hier sind noch keine Gegenstände eingetragen.')+'</p>';
     addBtn.disabled=!editable;
+    $('#inventory-exchange-submit').disabled=!editable;
     $('#inventory-footnote').textContent=mode==='online'?'Jeder Klick wird direkt online gespeichert. Andere Spieler sehen Änderungen nach wenigen Sekunden.':'Bestände aus den Charakterbögen, nicht der bestätigte aktuelle Kampagnenstand.';
   }
   function render(){
-    renderMessage();renderState();renderScopes();renderOwner();renderCoins();renderItems();
+    renderMessage();renderState();renderScopes();renderOwner();renderCoins();
+    const filterSelect=$('#inventory-category-filter'),oldFilter=filterSelect.value;
+    const categories=[...new Set(data.items.filter(i=>i.scope===selected).map(i=>i.category).filter(Boolean))].sort();
+    filterSelect.innerHTML='<option value="">Alle Kategorien</option>'+categories.map(c=>'<option>'+esc(c)+'</option>').join('');
+    if(categories.includes(oldFilter))filterSelect.value=oldFilter;
+    form.elements.namedItem('category').innerHTML=categorySelectOptions();
+    renderItems();
     form.hidden=!addOpen||mode!=='online';
     addBtn.setAttribute('aria-expanded',String(!form.hidden));
   }
@@ -200,6 +223,7 @@
       const response=await rpc('chronik_get_state',{},credential);
       secret=credential;saveStored('chronik-inventory-group',credential);
       data=response;mode='online';
+      if(window.CHRONIK_INVENTORY_API?.onState)window.CHRONIK_INVENTORY_API.onState();
     }catch(error){
       mode='invite';errorText=error.message||String(error);
       alert('Gruppenverbindung fehlgeschlagen: '+errorText);
@@ -214,6 +238,7 @@
       if(busy || Number(next.revision)<Number(data.revision))return;
       const changed=data.revision!==next.revision;
       data=next;errorText='';
+      if(window.CHRONIK_INVENTORY_API?.onState)window.CHRONIK_INVENTORY_API.onState();
       if(changed)render();
     }catch(error){
       if(!busy){mode='error';errorText=error.message||String(error);render();}
@@ -224,6 +249,7 @@
     busy=true;errorText='';render();
     try{
       data=await rpc(name,args);
+      if(window.CHRONIK_INVENTORY_API?.onState)window.CHRONIK_INVENTORY_API.onState();
       if(name==='chronik_add_item'){addOpen=false;form.reset();}
     }catch(error){
       mode='error';errorText=error.message||String(error);
@@ -240,6 +266,8 @@
     if(!btn||btn.disabled||mode!=='online')return;
     if(btn.dataset.op==='coin')void mutate('chronik_adjust_coin',{p_scope:selected,p_coin:btn.dataset.denom,p_delta:Number(btn.dataset.delta)});
     if(btn.dataset.op==='item')void mutate('chronik_adjust_item',{p_id:btn.dataset.id,p_delta:Number(btn.dataset.delta)});
+    if(btn.dataset.op==='edit')openEditor(btn.dataset.id);
+    if(btn.dataset.op==='exchange')void mutate('chronik_exchange_coin',{p_scope:selected,p_from:btn.dataset.from,p_to:btn.dataset.to,p_amount:1});
     if(btn.dataset.op==='remove'){
       const found=data.items.find(i=>i.id===btn.dataset.id);
       if(found&&confirm('"'+found.name+'" wirklich entfernen?'))void mutate('chronik_remove_item',{p_id:found.id});
@@ -251,12 +279,101 @@
     if(addOpen)form.elements.namedItem('name').focus();
   });
   $('#inventory-add-cancel').addEventListener('click',()=>{addOpen=false;render();});
+
+  function openEditor(id){
+    if(mode!=='online')return;
+    const item=data.items.find(x=>x.id===id);
+    if(!item)return;
+    editingItem=item.id;
+    editForm.elements.namedItem('name').value=item.name;
+    editForm.elements.namedItem('category').innerHTML=categorySelectOptions();
+    editForm.elements.namedItem('category').value=item.category;
+    if(!editForm.elements.namedItem('category').value){
+      editForm.elements.namedItem('category').insertAdjacentHTML('beforeend','<option>'+esc(item.category)+'</option>');
+      editForm.elements.namedItem('category').value=item.category;
+    }
+    const icon=String(item.icon||itemIcon(item.name));
+    editForm.elements.namedItem('icon').value=iconOptions.includes(icon)?icon:'🎒';
+    editForm.elements.namedItem('customicon').value=iconOptions.includes(icon)?'':icon;
+    editForm.elements.namedItem('note').value=item.note||'';
+    editForm.elements.namedItem('isquest').checked=!!item.is_quest;
+    editForm.elements.namedItem('carrier').value=item.carried_by||'';
+    transferForm.hidden=!!item.is_quest;
+    transferForm.elements.namedItem('destination').innerHTML=scopes.filter(x=>x.id!==item.scope).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
+    transferForm.elements.namedItem('quantity').value=1;
+    transferForm.elements.namedItem('quantity').max=item.quantity;
+    editPanel.showModal();
+  }
+  editPanel.querySelector('#inventory-edit-cancel').addEventListener('click',()=>editPanel.close());
+  editForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    const fd=new FormData(editForm);
+    const id=editingItem;
+    editPanel.close();
+    void mutate('chronik_update_item',{p_id:id,p_name:String(fd.get('name')||'').trim(),
+      p_category:String(fd.get('category')||'Standardausrüstung'),
+      p_icon:String(fd.get('customicon')||'').trim()||String(fd.get('icon')||'🎒'),
+      p_note:String(fd.get('note')||'').trim(),p_is_quest:fd.get('isquest')==='on',
+      p_carried_by:String(fd.get('carrier')||'')||null});
+  });
+  transferForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    const fd=new FormData(transferForm),id=editingItem;
+    editPanel.close();
+    void mutate('chronik_transfer_item',{p_id:id,p_destination:String(fd.get('destination')),
+      p_quantity:Number(fd.get('quantity')||1)});
+  });
+  $('#inventory-category-filter').addEventListener('change',renderItems);
+  function initExchange(){
+    const opts=coins.map(c=>'<option value="'+c.id+'">'+c.name+' ('+c.short+')</option>').join('');
+    exchangeForm.elements.namedItem('from').innerHTML=opts;
+    exchangeForm.elements.namedItem('to').innerHTML=opts;
+    exchangeForm.elements.namedItem('from').value='gp';
+    exchangeForm.elements.namedItem('to').value='ep';
+  }
+  initExchange();
+  function exchangePreview(){
+    const fd=new FormData(exchangeForm);
+    const from=coins.find(c=>c.id===fd.get('from'));
+    const to=coins.find(c=>c.id===fd.get('to'));
+    const amt=Number(fd.get('amount'));
+    const n=from&&to&&amt*from.factor/to.factor;
+    $('#inventory-exchange-preview').textContent=Number.isInteger(n)&&amt>0&&from.id!==to.id
+      ? number(amt)+' '+from.short+' → '+number(n)+' '+to.short
+      :'Nur ganzzahliger Münzwechsel möglich';
+  }
+  exchangeForm.addEventListener('input',exchangePreview);
+  exchangeForm.addEventListener('change',exchangePreview);
+  exchangePreview();
+  exchangeForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    const fd=new FormData(exchangeForm);
+    void mutate('chronik_exchange_coin',{p_scope:selected,p_from:String(fd.get('from')),
+      p_to:String(fd.get('to')),p_amount:Number(fd.get('amount')||1)});
+  });
   form.addEventListener('submit',event=>{
     event.preventDefault();if(mode!=='online'||busy)return;
     const fd=new FormData(form);
+    const customCategory=String(fd.get('newcategory')||'').trim();
+    if(customCategory){
+      if(customCategory.length>60)return alert('Kategorie zu lang');
+      const icon=String(fd.get('customicon')||'').trim()||String(fd.get('icon')||'🎒');
+      busy=true;render();
+      rpc('chronik_add_category',{p_name:customCategory,p_icon:icon}).then(next=>{
+        data=next;busy=false;
+        return mutate('chronik_add_item',{p_scope:selected,p_name:String(fd.get('name')||'').trim(),
+          p_quantity:Number(fd.get('quantity')||1),p_category:customCategory,
+          p_note:String(fd.get('note')||'').trim(),p_icon:icon,
+          p_is_quest:fd.get('isquest')==='on',p_carried_by:String(fd.get('carrier')||'')||null});
+      }).catch(e=>{busy=false;mode='error';errorText=String(e.message||e);render();alert(errorText);});
+      return;
+    }
     void mutate('chronik_add_item',{p_scope:selected,p_name:String(fd.get('name')||'').trim(),
       p_quantity:Number(fd.get('quantity')||1),p_category:String(fd.get('category')||'Ausrüstung'),
-      p_note:String(fd.get('note')||'').trim()});
+      p_note:String(fd.get('note')||'').trim(),
+      p_icon:String(fd.get('customicon')||'').trim()||String(fd.get('icon')||'🎒'),
+      p_is_quest:fd.get('isquest')==='on',
+      p_carried_by:String(fd.get('carrier')||'')||null});
   });
   root.addEventListener('submit',event=>{
     if(event.target.id!=='inventory-invite-form')return;
@@ -269,6 +386,10 @@
   window.addEventListener('online',()=>{if(mode==='error'&&secret){mode='online';void refresh();}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mode==='online')void refresh();});
   window.setInterval(()=>{if(mode==='online')void refresh();},3500);
+  window.CHRONIK_INVENTORY_API={
+    config:config,scopes:scopes,getKey:()=>secret,getMode:()=>mode,
+    state:()=>data,rpc:rpc,refresh:refresh,onState:null
+  };
   function updateBottomNav(){
     const hash=location.hash;
     document.querySelectorAll('.chronik-bottom-nav a').forEach(link=>{

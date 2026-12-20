@@ -1,0 +1,69 @@
+/* Handel – Händlerporträts, Warenkatalog und DM-Werkstatt. */
+.inventory-mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:570px;margin:0 auto 17px;padding:5px;border:1px solid #977749;border-radius:12px;background:linear-gradient(145deg,#102b20,#1b2b21)}
+.inventory-mode-tabs button{min-width:0;border:1px solid transparent;border-radius:8px;padding:12px 9px;cursor:pointer;background:transparent;color:#d7c299;font:700 15px/1.1 var(--serif,Georgia,serif)}
+.inventory-mode-tabs button.is-selected{border-color:#d5b578;background:linear-gradient(120deg,#e9d39f,#bea16a);color:#322619;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.inventory-layout[hidden],.chronik-market[hidden]{display:none!important}
+.chronik-market{max-width:1050px;margin:0 auto;color:#edd8aa}
+.market-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 15px}
+.market-top h3{margin:4px 0;color:#ebd7a7;font:600 clamp(37px,5vw,55px)/1.1 var(--serif,Georgia,serif)}
+.market-top h3 em{color:#d8b274}
+.market-dm-toggle,.market-admin-tools button,.market-buy-with select,.market-editor button,#market-dm-connect button{border:1px solid #ba965e;border-radius:8px;background:linear-gradient(140deg,#2b4534,#122b20);color:#efdbb6;padding:10px 13px;cursor:pointer;font:700 12px var(--sans,Arial,sans-serif)}
+.market-dm-toggle:hover,.market-admin-tools button:hover{border-color:#edc77f;background:#355a3c}
+.market-warning,.market-dm-banner{margin:8px 0 16px;padding:11px 14px;border:1px solid #bc9652;border-radius:8px;background:#24372c;color:#ead6a9;font-size:13px}
+.market-merchant-list{display:flex;gap:12px;overflow-x:auto;padding:5px 2px 15px;scrollbar-width:thin}
+.market-merchant{flex:0 0 158px;min-width:0;display:grid;justify-items:center;gap:7px;padding:9px;border:1px solid #977c53;border-radius:9px;background:linear-gradient(#172c22,#0f261c);color:#ecd7a8;cursor:pointer}
+.market-merchant.is-selected{border-color:#e0bb71;background:linear-gradient(#2c5135,#152b1d);box-shadow:0 0 0 1px #b58e50}
+.market-merchant-pic{display:grid;place-items:center;width:106px;height:95px;border:1px solid #c09b63;border-radius:6px;overflow:hidden;background:#2c392b;color:#f6dfa3;font-size:45px}
+.market-merchant-pic img{width:100%;height:100%;object-fit:cover}
+.market-merchant-name{font:600 19px/1.1 var(--serif,Georgia,serif);text-align:center;overflow-wrap:anywhere}
+.market-shopkeeper{display:flex;align-items:center;gap:17px;border:1px solid #c19b63;border-radius:12px;padding:15px;background:radial-gradient(circle at 20% 5%,#30543b,#0d271c 70%)}
+.market-shopkeeper img,.market-shopkeeper-symbol{flex:0 0 114px;width:114px;height:126px;object-fit:cover;display:grid;place-items:center;border:2px solid #c7a568;border-radius:7px;background:#26432c;font-size:48px}
+.market-shopkeeper small{font-size:10px;letter-spacing:.15em;color:#d0ad6b}
+.market-shopkeeper h4{font:600 clamp(30px,5vw,41px)/1.05 var(--serif,Georgia,serif);margin:7px 0;color:#f8e0a9}
+.market-shopkeeper p{font:italic 18px/1.4 var(--serif,Georgia,serif);color:#dbc9a7;margin:5px 0 0}
+.market-buy-with{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0;color:#e3cfa9}
+.market-buy-with label{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px}
+.market-buy-with select{background:#e8d7af;color:#302b20;padding:9px}
+.market-buy-with span{font-size:12px;opacity:.85}
+.market-offer-list{display:grid;gap:9px;margin:12px 0 25px}
+.market-offer{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #c5a674;border-radius:8px;background:linear-gradient(135deg,#f3e5c4,#ded0ae);color:#322e23}
+.market-offer-icon{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;background:rgba(255,255,255,.38);border:1px solid #b6a17d;border-radius:8px;font-size:25px}
+.market-offer-info{flex:1;min-width:0}
+.market-offer-info h5{font:600 clamp(21px,3vw,26px)/1.05 var(--serif,Georgia,serif);margin:0 0 4px;overflow-wrap:anywhere}
+.market-offer-info p{margin:0;font:14px/1.4 var(--serif,Georgia,serif);color:#6b5b40}
+.market-offer-info small{color:#8f7752;font-size:11px}
+.market-offer-buy{display:grid;justify-items:center;gap:7px;flex:0 0 auto}
+.market-offer-buy strong{font:700 21px/1 var(--serif,Georgia,serif);color:#665034}
+.market-offer-buy button,.market-editor button[type=submit]{border:1px solid #3c573b;border-radius:7px;background:#2c5036;color:#f7eac9;padding:9px 13px;cursor:pointer;font-weight:700;font-size:12px}
+.market-offer-buy button:disabled{opacity:.42;cursor:default}
+.market-empty{padding:22px;border:1px dashed #967c54;border-radius:8px;color:#d9c596;text-align:center;font:italic 19px/1.4 var(--serif,Georgia,serif)}
+.market-admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.market-admin-tools button.is-danger,.market-offer-buy button.is-danger{background:#593323;color:#ffe0cc}
+.market-editor{margin:22px 0;padding:19px;border:1px solid #d5b47b;background:linear-gradient(140deg,#eae0ca,#ddcaab);border-radius:11px;color:#392d21}
+.market-editor[hidden]{display:none!important}
+.market-editor h4{font:600 32px var(--serif,Georgia,serif);margin:0 0 12px;color:#3d3224}
+.market-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.market-editor label,#market-dm-connect label{display:grid;gap:5px;font:700 12px var(--sans,Arial,sans-serif)}
+.market-editor input,.market-editor textarea,.market-editor select,#market-dm-connect input{width:100%;min-width:0;border:1px solid #bda478;background:#fff9ea;border-radius:6px;color:#332c20;padding:10px;font:15px var(--sans,Arial,sans-serif)}
+.market-editor .market-wide{grid-column:span 2}
+.market-editor .market-check{display:flex;align-items:center}
+.market-editor .market-check input{width:auto}
+#market-dm-connect{display:flex;gap:10px;align-items:end;flex-wrap:wrap;padding:16px;border:1px solid #a68e60;border-radius:7px}
+#market-dm-connect label{flex:1;min-width:200px}
+@media(max-width:620px){
+.inventory-mode-tabs{margin-top:0}
+.inventory-mode-tabs button{font-size:15px;padding:12px 8px}
+.market-merchant{flex-basis:135px}
+.market-merchant-pic{width:95px;height:85px}
+.market-shopkeeper{gap:9px;padding:11px}
+.market-shopkeeper img,.market-shopkeeper-symbol{flex-basis:83px;width:83px;height:99px}
+.market-shopkeeper h4{font-size:29px}
+.market-shopkeeper p{font-size:16px}
+.market-offer{gap:7px;padding:9px}
+.market-offer-icon{flex-basis:34px;width:34px;height:37px;font-size:21px}
+.market-offer-info h5{font-size:21px}
+.market-offer-buy strong{font-size:17px}
+.market-offer-buy button{padding:7px 9px}
+.market-editor-grid{grid-template-columns:1fr}
+.market-editor .market-wide{grid-column:span 1}
+}
