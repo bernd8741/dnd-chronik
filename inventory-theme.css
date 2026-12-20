@@ -130,3 +130,41 @@
 .inventory-panel-heading h4{font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){.inventory-scope{transition:none!important}}
+
+
+/* Die Aufteilung von „Gruppen Rucksack“ ist gewollt – nie mitten im Wort abschneiden. */
+.inventory-scope-label .inventory-group-line,
+.inventory-owner.is-group h3 .inventory-group-line{
+  display:block;
+  white-space:nowrap;
+  overflow:visible;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.inventory-scope[data-scope="group"]{
+  height:auto;
+  min-height:0;
+}
+.inventory-scope[data-scope="group"] .inventory-scope-label{
+  display:block;
+  width:100%;
+  line-height:1.16;
+  text-align:center;
+}
+.inventory-owner.is-group h3{
+  overflow:visible;
+  line-height:1.04;
+}
+@media(max-width:620px){
+  .inventory-scope[data-scope="group"]{
+    min-height:115px;
+    flex-basis:111px;
+  }
+  .inventory-scope[data-scope="group"] .inventory-scope-label{
+    font-size:14px;
+    letter-spacing:-.012em;
+  }
+  .inventory-owner.is-group h3{
+    font-size:clamp(29px,8.4vw,41px);
+  }
+}

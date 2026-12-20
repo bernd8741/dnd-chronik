@@ -51,7 +51,10 @@
 
   let selected = readStored('chronik-inventory-scope') || 'group';
   if (!scopes.some(s=>s.id===selected)) selected='group';
-  let secret = readStored('chronik-inventory-group');
+  // Öffentliche Gruppe: immer sofort verbinden, auch auf frisch installierten Geräten.
+  // Ein expliziter Einladungslink (#gruppe=...) hat Vorrang vor der Standardgruppe.
+  // Der Default darf alte, im Browser gespeicherte Codes überschreiben.
+  let secret = config.autoGroupCode || readStored('chronik-inventory-group');
   let data=preview, mode=configured?'invite':'preview', busy=false, polling=false, errorText='', addOpen=false;
   let editingItem=null;
   const iconOptions=['🎒','⚔️','🛡️','🍖','🧪','💎','📜','✨','🛠️','📦','🔥','🪢','🗝️','🐉','🪙','🧴','🏹','📚','🗺️','🪓','🍄','🌿','🕯️'];
@@ -151,13 +154,13 @@
   function renderScopes(){
     scopeList.innerHTML=scopes.map(c=>`<button type="button" data-scope="${esc(c.id)}" class="inventory-scope ${selected===c.id?'is-selected':''}" aria-pressed="${selected===c.id}">
       <span class="inventory-scope-pic">${c.image?`<img src="${esc(c.image)}" alt="" loading="lazy">`:'🎒'}</span>
-      <span class="inventory-scope-label">${esc(c.name)}</span></button>`).join('');
+      <span class="inventory-scope-label">${c.id==='group'?'<span class="inventory-group-line">Gruppen</span><span class="inventory-group-line">Rucksack</span>':esc(c.name)}</span></button>`).join('');
   }
   function renderOwner(){
     owner.classList.toggle('is-group', selected==='group');
     const person=scopes.find(s=>s.id===selected)||scopes[0];
     owner.innerHTML=`<div class="inventory-owner-pic">${person.image?`<img src="${esc(person.image)}" alt="${esc(person.alt||person.name)}">`:'🎒'}</div>
-      <div><small>${selected==='group'?'GEMEINSAMER BESITZ':'PERSÖNLICHER RUCKSACK'}</small><h3>${esc(person.name)}</h3><span>${esc(person.subtitle)}</span></div>`;
+      <div><small>${selected==='group'?'GEMEINSAMER BESITZ':'PERSÖNLICHER RUCKSACK'}</small><h3>${selected==='group'?'<span class="inventory-group-line">Gruppen</span><span class="inventory-group-line">Rucksack</span>':esc(person.name)}</h3><span>${esc(person.subtitle)}</span></div>`;
     $('#inventory-wallet-title').textContent=selected==='group'?'Gruppenkasse':'Geldbeutel';
     $('#inventory-gear-title').textContent=selected==='group'?'Gruppeninventar':'Gegenstände';
   }
@@ -229,8 +232,9 @@
       if(invited){invited='';requestAnimationFrame(()=>section.scrollIntoView({behavior:'instant',block:'start'}));}
       if(window.CHRONIK_INVENTORY_API?.onState)window.CHRONIK_INVENTORY_API.onState();
     }catch(error){
-      mode='invite';errorText=error.message||String(error);
-      alert('Gruppenverbindung fehlgeschlagen: '+errorText);
+      mode='error';errorText=error.message||String(error);
+      // Keine blockierende Warnmeldung bei kurzzeitigem Netzproblem.
+      // Benutzer können über „Erneut versuchen“ die Live-Verbindung neu laden.
     }finally{busy=false;render();}
   }
   async function refresh(){
@@ -385,9 +389,9 @@
     if(code.length>=32)void connect(code);
   });
   root.addEventListener('click',event=>{
-    if(event.target.id==='inventory-reconnect'&&secret){mode='online';void refresh();}
+    if(event.target.id==='inventory-reconnect'&&secret){void connect(secret);}
   });
-  window.addEventListener('online',()=>{if(mode==='error'&&secret){mode='online';void refresh();}});
+  window.addEventListener('online',()=>{if(mode==='error'&&secret)void connect(secret);});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mode==='online')void refresh();});
   window.setInterval(()=>{if(mode==='online')void refresh();},3500);
   window.CHRONIK_INVENTORY_API={

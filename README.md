@@ -127,6 +127,12 @@ Heela und Asphodel sowie ein gemeinsamer **Gruppenrucksack mit Gruppenkasse** au
 - Händlerporträts: Der DM kann eine HTTPS-Bildadresse angeben **oder direkt PNG/JPG/WebP bis 4 MB hochladen**. Für den geschützten Bild-Upload dient die Edge Function `chronik-merchant-upload` und der öffentliche Supabase-Storage-Bucket `chronik-merchant-portraits`; der DM-Code wird serverseitig geprüft. Öffentlich hochgeladene Händlerbilder sind für Websitebesucher sichtbar.
 - Echtgeld- oder Anmeldesysteme sind **nicht** Bestandteil der App.
 
+### Automatische öffentliche Gruppenverbindung (ab 20.12.2026)
+
+Auf ausdrücklichen Wunsch startet `#inventar` jetzt **immer direkt mit der gemeinsamen Supabase-Verbindung**, auch bei neuen Besuchern, ohne Gruppenlink und ohne Login. Der Client verwendet den öffentlichen Standardgruppencode aus `inventory-config.js`, lädt alle 73 gespeicherten Gegenstände sowie sämtliche Gruppen-/Charaktergeldbeutel und schaltet Bearbeitung frei. Die blaue Drachenschuppe ist beim **Gruppenrucksack** hinterlegt, getragen von Gamakichi. Die Gruppenkarte ist zweizeilig als „Gruppen / Rucksack“ gesetzt.
+
+**Sicherheitsentscheidung:** Da diese Website öffentlich ist, können damit **alle Besucher** die Gruppeninventare und Münzen lesen und verändern. Der separate DM-Code bleibt privat und ist **nicht** Teil der Websitekonfiguration. Um Inventaränderungen später wieder auf ausgewählte Mitspieler zu beschränken, muss der öffentlich gewordene Gruppencode rotiert und die Auto-Verbindung abgeschaltet werden.
+
 ### Gemeinsame Speicherung – Einrichtung (bereits vorgenommen)
 
 **Aktueller Stand:** Das Supabase-Projekt und die Datenbankfunktionen sind eingerichtet. Ohne privaten Gruppenlink bleibt die Ansicht absichtlich schreibgeschützt. Mit dem Link werden gemeinsame Buchungen aktiviert.
